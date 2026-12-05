@@ -1,0 +1,614 @@
+/* ---------- Colours and sizes in one place ----------
+   Every colour is a variable, so dark mode only has to swap the values. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1c2128;
+  --text-muted: #57606a;
+  --border: #d0d7de;
+  --link: #0a55b5;
+  --focus: #0a55b5;
+
+  /* The four vote colours (used by the bars now, by the seats in step 4). */
+  --vote-for: #1a7f37;
+  --vote-against: #cf222e;
+  --vote-neither: #0969da;
+  --vote-absent: #7d8590;
+  --seat-symbol: #ffffff; /* the mark drawn inside a seat */
+
+  --passed-bg: #dafbe1;
+  --passed-text: #0f5323;
+  --rejected-bg: #ffebe9;
+  --rejected-text: #8c1820;
+  --skeleton: #e3e6ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1318;
+    --surface: #1a2028;
+    --text: #e6edf3;
+    --text-muted: #9da7b3;
+    --border: #353d47;
+    --link: #79b8ff;
+    --focus: #79b8ff;
+
+    --vote-for: #3fb950;
+    --vote-against: #f85149;
+    --vote-neither: #58a6ff;
+    --vote-absent: #8b949e;
+    --seat-symbol: #0f1318;
+
+    --passed-bg: #12361f;
+    --passed-text: #7ee2a0;
+    --rejected-bg: #4a1a1d;
+    --rejected-text: #ffaba8;
+    --skeleton: #2a313b;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--link); }
+
+/* A clear outline for keyboard users, on anything that can take focus. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The "hidden" attribute must always win, even over display rules below. */
+[hidden] { display: none !important; }
+
+/* Invisible on screen, but still read aloud by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Appears only when a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.skip-link:focus { top: 8px; }
+
+/* ---------- Page layout ---------- */
+.site-header, main, .site-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header { padding-top: 28px; }
+.site-header h1 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+.site-header h1 a { color: inherit; text-decoration: none; }
+.site-header p { margin: 4px 0 0; color: var(--text-muted); }
+
+.site-footer {
+  padding-top: 24px;
+  padding-bottom: 32px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+.view-header h2 { margin: 0; font-size: 1.2rem; }
+
+.button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.button:hover { border-color: var(--text-muted); }
+.button:disabled { opacity: 0.6; cursor: default; }
+
+.note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Error and empty states */
+.message {
+  padding: 32px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: center;
+}
+.message h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.message p { margin: 0 0 16px; color: var(--text-muted); }
+.message p:last-child { margin-bottom: 0; }
+
+/* ---------- Vote list ---------- */
+.vote-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vote-card {
+  position: relative; /* the stretched link below is positioned against this */
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.vote-card:hover { border-color: var(--text-muted); }
+
+.vote-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vote-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.vote-card__bill { color: var(--text); }
+
+.vote-card__title {
+  margin: 6px 0 2px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.vote-card__title a { color: inherit; text-decoration: none; }
+.vote-card__title a:hover { text-decoration: underline; }
+
+/* The "stretched link": an invisible layer on top of the whole card that
+   belongs to the title link, so clicking anywhere on the card opens it. */
+.vote-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.vote-card__title a:focus-visible { outline: none; }
+.vote-card__title a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.vote-card__meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge--passed { background: var(--passed-bg); color: var(--passed-text); }
+.badge--rejected { background: var(--rejected-bg); color: var(--rejected-text); }
+
+/* The four counts as text */
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.counts__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* A small coloured square before each label. The label carries the meaning;
+   the square just ties the number to its segment in the bar. */
+.counts__item::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.counts__item--for::before { background: var(--vote-for); }
+.counts__item--against::before { background: var(--vote-against); }
+.counts__item--neither::before { background: var(--vote-neither); }
+.counts__item--absent::before { background: var(--vote-absent); }
+.counts__label { color: var(--text-muted); }
+
+/* The same counts as a thin proportional bar */
+.counts-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.counts-bar__segment { flex-basis: 0; }
+
+.vote-bg--for { background: var(--vote-for); }
+.vote-bg--against { background: var(--vote-against); }
+.vote-bg--neither { background: var(--vote-neither); }
+.vote-bg--absent { background: var(--vote-absent); }
+
+/* ---------- Loading skeletons ---------- */
+.skeleton__line {
+  height: 14px;
+  margin: 8px 0;
+  border-radius: 4px;
+  background: var(--skeleton);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+.skeleton__line--short { width: 35%; }
+.skeleton__line--medium { width: 60%; }
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to { opacity: 0.45; }
+}
+
+/* Some people get dizzy from motion and ask their system to reduce it. */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton__line { animation: none; }
+}
+
+.skeleton__dome {
+  height: 180px;
+  margin-top: 16px;
+  border-radius: 360px 360px 0 0; /* a half circle, like the hemicycle */
+  background: var(--skeleton);
+}
+
+/* ---------- Single vote ---------- */
+.back-link { margin: 20px 0 12px; }
+
+.detail__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.detail__facts strong { color: var(--text); }
+
+.detail__title {
+  margin: 6px 0 12px;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+/* The heading gets focus from code when the view opens; no outline needed. */
+.detail__title:focus,
+#list-heading:focus { outline: none; }
+
+.detail__hint {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ---------- Hemicycle ---------- */
+.hemicycle-wrap {
+  position: relative; /* the tooltip is positioned against this box */
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.hemicycle {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.seat { cursor: pointer; outline: none; }
+
+.seat__hit { fill: transparent; }
+
+/* On a phone the drawing is scaled down a lot, so make its text bigger. */
+@media (max-width: 520px) {
+  .hemicycle__party { font-size: 20px !important; }
+  .hemicycle__result { font-size: 26px !important; }
+  .hemicycle__numbers { font-size: 20px !important; }
+}
+
+.seat__shape {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+.seat--for .seat__shape { fill: var(--vote-for); }
+.seat--against .seat__shape { fill: var(--vote-against); }
+.seat--neither .seat__shape { fill: var(--vote-neither); }
+/* Absent seats are empty rings: a different shape, not just a different colour. */
+.seat--absent .seat__shape {
+  fill: var(--surface);
+  stroke: var(--vote-absent);
+  stroke-width: 2.5;
+}
+
+.seat__symbol {
+  fill: none;
+  stroke: var(--seat-symbol);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* The seat you are hovering, have tapped, or reached with the keyboard. */
+.seat.is-active .seat__shape,
+.seat:focus-visible .seat__shape {
+  stroke: var(--text);
+  stroke-width: 3.5;
+}
+
+.hemicycle text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: var(--text-muted);
+}
+.hemicycle__party { font-size: 14px; font-weight: 600; }
+.hemicycle__result { font-size: 22px; font-weight: 700; fill: var(--text) !important; }
+.hemicycle__numbers { font-size: 15px; }
+
+/* ---------- Legend ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seat-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(280px, 100%);
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  pointer-events: none; /* the mouse "sees through" it to the seats below */
+}
+
+.tooltip__photo {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  background: var(--skeleton);
+  object-fit: cover;
+  object-position: top;
+}
+.tooltip__photo--initials {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.tooltip__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.tooltip__name { font-size: 0.95rem; }
+.tooltip__party { color: var(--text-muted); }
+.tooltip__vote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* ---------- Bill details ---------- */
+.detail__title { margin-bottom: 4px; }
+
+.detail__meta {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.detail__bill-link { font-weight: 700; }
+
+.detail__text {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  white-space: pre-line; /* keep the line breaks some titles contain */
+  overflow-wrap: anywhere;
+}
+.detail__text summary { cursor: pointer; font-weight: 600; }
+.detail__text p { margin: 6px 0 0; }
+
+.detail__subheading {
+  margin: 28px 0 8px;
+  font-size: 1.1rem;
+}
+
+/* ---------- Party table ---------- */
+.party-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums; /* digits of equal width, so columns line up */
+}
+
+.party-table th,
+.party-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+.party-table thead th {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.party-table thead .seat-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+.party-table__party { font-weight: 400; white-space: nowrap; }
+.party-table__party strong { display: inline-block; min-width: 2.6em; }
+.party-table__name { color: var(--text-muted); }
+
+.party-table__bar-cell { width: 34%; }
+.party-bar { min-width: 6px; height: 10px; }
+
+.party-table .party-table__number { text-align: right; }
+.party-table td.is-zero { color: var(--text-muted); }
+
+/* Narrow screens: drop the long party names and the column words (the
+   seat symbols stay as column headers, with the words still read aloud). */
+@media (max-width: 600px) {
+  .party-table__name { display: none; }
+  .party-table th, .party-table td { padding: 6px 4px; }
+  .party-table__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .party-table thead .seat-icon { margin-right: 0; }
+}
+
+/* ---------- Search ---------- */
+.search { margin: 16px 0 12px; }
+
+.search__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.search__input {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px 10px;
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.search__status {
+  min-height: 1.5em; /* keeps its space when empty, so the page does not jump */
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Seats that do not match the search fade into the background. */
+.seat.is-dimmed { opacity: 0.15; }
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+.results__button:hover { border-color: var(--text-muted); }
+.results__party { color: var(--text-muted); }
+.results__vote { margin-left: auto; color: var(--text-muted); white-space: nowrap; }
+
+/* ---------- The list's date range line ---------- */
+.list-range {
+  margin: -4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.list-range:empty { display: none; }

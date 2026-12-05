@@ -1,0 +1,5826 @@
+[
+  {
+    "id": 9004,
+    "number": 4,
+    "date": "2026-11-12",
+    "reading": "3. behandling",
+    "type": "Endelig vedtagelse",
+    "passed": true,
+    "bill": {
+      "number": "L 12",
+      "shortTitle": "Om gratis cykelhjelme til skolebørn.",
+      "title": "Forslag til lov om ændring af færdselsloven. (Gratis cykelhjelme til skolebørn). [Fiktivt eksempel]",
+      "resume": "Lovforslaget giver alle børn i 0.-6. klasse ret til en gratis cykelhjelm.",
+      "session": "2026-27",
+      "url": null
+    },
+    "counts": {
+      "for": 85,
+      "against": 18,
+      "neither": 44,
+      "absent": 32
+    },
+    "votes": [
+      {
+        "mpId": 1,
+        "name": "Bjørn Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 2,
+        "name": "Ane Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 3,
+        "name": "Sofie Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 4,
+        "name": "Malthe Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 5,
+        "name": "Oskar Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 6,
+        "name": "Freja Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 7,
+        "name": "Signe Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 8,
+        "name": "Frederik Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 9,
+        "name": "Mette Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 10,
+        "name": "Astrid Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 11,
+        "name": "Ane Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 12,
+        "name": "Ane Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 13,
+        "name": "Astrid Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 14,
+        "name": "Mette Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 15,
+        "name": "Ida Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 16,
+        "name": "Søren Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 17,
+        "name": "Freja Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 18,
+        "name": "Signe Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 19,
+        "name": "Ane Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 20,
+        "name": "Rasmus Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 21,
+        "name": "Villads Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 22,
+        "name": "Jørgen Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 23,
+        "name": "Malthe Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 24,
+        "name": "Maja Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 25,
+        "name": "Emil Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 26,
+        "name": "Lærke Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 27,
+        "name": "Søren Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 28,
+        "name": "Anders Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 29,
+        "name": "Villads Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 30,
+        "name": "Oskar Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 31,
+        "name": "Anders Bæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 32,
+        "name": "Jørgen Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 33,
+        "name": "Jørgen Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 34,
+        "name": "Rasmus Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 35,
+        "name": "Jørgen Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 36,
+        "name": "Frederik Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 37,
+        "name": "Ida Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 38,
+        "name": "Bjørn Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 39,
+        "name": "Oskar Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 40,
+        "name": "Rasmus Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 41,
+        "name": "Sofie Sørensen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 42,
+        "name": "Signe Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 43,
+        "name": "Malthe Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 44,
+        "name": "Malthe Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 45,
+        "name": "Åse Ravn",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 46,
+        "name": "Villads Dalsgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 47,
+        "name": "Mette Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 48,
+        "name": "Kirsten Skov",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 49,
+        "name": "Freja Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 50,
+        "name": "Lærke Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 51,
+        "name": "Mikkel Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 52,
+        "name": "Signe Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 53,
+        "name": "Ida Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 54,
+        "name": "Ane Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 55,
+        "name": "Bjørn Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 56,
+        "name": "Malthe Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 57,
+        "name": "Bjørn Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 58,
+        "name": "Astrid Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 59,
+        "name": "Astrid Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 60,
+        "name": "Bjørn Lindholm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 61,
+        "name": "Mikkel Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 62,
+        "name": "Villads Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 63,
+        "name": "Emil Nørgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 64,
+        "name": "Ane Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 65,
+        "name": "Åse Bæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 66,
+        "name": "Ida Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 67,
+        "name": "Villads Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 68,
+        "name": "Signe Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 69,
+        "name": "Rasmus Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 70,
+        "name": "Søren Ravn",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 71,
+        "name": "Maja Thygesen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 72,
+        "name": "Maja Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 73,
+        "name": "Villads Højlund",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 74,
+        "name": "Frederik Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 75,
+        "name": "Åse Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 76,
+        "name": "Frederik Aagaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 77,
+        "name": "Maja Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 78,
+        "name": "Astrid Skov",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 79,
+        "name": "Anders Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 80,
+        "name": "Ane Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 81,
+        "name": "Sofie Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 82,
+        "name": "Åse Sørensen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 83,
+        "name": "Jørgen Nørgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 84,
+        "name": "Kirsten Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 85,
+        "name": "Malthe Højlund",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 86,
+        "name": "Signe Grønbæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 87,
+        "name": "Anders Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 88,
+        "name": "Kirsten Thygesen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 89,
+        "name": "Oskar Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 90,
+        "name": "Signe Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 91,
+        "name": "Mette Aagaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 92,
+        "name": "Jørgen Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 93,
+        "name": "Malthe Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 94,
+        "name": "Kirsten Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 95,
+        "name": "Malthe Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 96,
+        "name": "Maja Vestergård",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 97,
+        "name": "Kirsten Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 98,
+        "name": "Oskar Sørensen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 99,
+        "name": "Ane Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 100,
+        "name": "Rasmus Østergaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 101,
+        "name": "Freja Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 102,
+        "name": "Sofie Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 103,
+        "name": "Jørgen Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 104,
+        "name": "Ane Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 105,
+        "name": "Mette Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 106,
+        "name": "Emil Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 107,
+        "name": "Maja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 108,
+        "name": "Lærke Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 109,
+        "name": "Freja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 110,
+        "name": "Signe Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 111,
+        "name": "Frederik Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 112,
+        "name": "Oskar Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 113,
+        "name": "Maja Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 114,
+        "name": "Emil Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 115,
+        "name": "Ida Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 116,
+        "name": "Bjørn Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 117,
+        "name": "Emil Vestergård",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 118,
+        "name": "Lærke Aagaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 119,
+        "name": "Jørgen Ravn",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 120,
+        "name": "Villads Møller",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 121,
+        "name": "Bjørn Skov",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 122,
+        "name": "Frederik Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 123,
+        "name": "Bjørn Højlund",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 124,
+        "name": "Freja Sørensen",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 125,
+        "name": "Kirsten Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 126,
+        "name": "Astrid Dalsgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 127,
+        "name": "Oskar Østergaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 128,
+        "name": "Rasmus Kjær",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 129,
+        "name": "Maja Nørgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 130,
+        "name": "Bjørn Ravn",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 131,
+        "name": "Malthe Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 132,
+        "name": "Rasmus Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 133,
+        "name": "Astrid Vestergård",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 134,
+        "name": "Anders Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 135,
+        "name": "Åse Kjær",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 136,
+        "name": "Signe Dalsgaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 137,
+        "name": "Jørgen Sørensen",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 138,
+        "name": "Sofie Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 139,
+        "name": "Bjørn Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 140,
+        "name": "Søren Østergaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 141,
+        "name": "Maja Bæk",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 142,
+        "name": "Ida Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 143,
+        "name": "Freja Møller",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 144,
+        "name": "Mikkel Ravn",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 145,
+        "name": "Bjørn Grønbæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 146,
+        "name": "Mette Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 147,
+        "name": "Lærke Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 148,
+        "name": "Villads Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 149,
+        "name": "Freja Nørgaard",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 150,
+        "name": "Sofie Thygesen",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 151,
+        "name": "Villads Bæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 152,
+        "name": "Jørgen Holm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 153,
+        "name": "Mette Dalsgaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 154,
+        "name": "Sofie Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 155,
+        "name": "Frederik Sørensen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 156,
+        "name": "Mette Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 157,
+        "name": "Maja Aagaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 158,
+        "name": "Emil Skov",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 159,
+        "name": "Jørgen Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 160,
+        "name": "Freja Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 161,
+        "name": "Lærke Thygesen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 162,
+        "name": "Kirsten Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 163,
+        "name": "Åse Østergaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 164,
+        "name": "Ida Thygesen",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 165,
+        "name": "Sofie Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 166,
+        "name": "Jørgen Møller",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 167,
+        "name": "Oskar Nørgaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 168,
+        "name": "Åse Dalsgaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 169,
+        "name": "Rasmus Vestergård",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 170,
+        "name": "Malthe Aagaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 171,
+        "name": "Mette Kjær",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 172,
+        "name": "Anders Østergaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 173,
+        "name": "Oskar Kjær",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 174,
+        "name": "Oskar Thygesen",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 175,
+        "name": "Kirsten Kjær",
+        "party": "IA",
+        "partyName": "Inuit Ataqatigiit",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 176,
+        "name": "Ida Ravn",
+        "party": "N",
+        "partyName": "Naleraq",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 177,
+        "name": "Emil Dalsgaard",
+        "party": "SP",
+        "partyName": "Sambandsflokkurin",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 178,
+        "name": "Anders Skov",
+        "party": "JF",
+        "partyName": "Javnaðarflokkurin",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 179,
+        "name": "Rasmus Møller",
+        "party": "UFG",
+        "partyName": "Uden for folketingsgrupperne",
+        "photo": null,
+        "vote": "absent"
+      }
+    ]
+  },
+  {
+    "id": 9003,
+    "number": 3,
+    "date": "2026-11-12",
+    "reading": "3. behandling",
+    "type": "Endelig vedtagelse",
+    "passed": true,
+    "bill": {
+      "number": "L 9",
+      "shortTitle": "Om afskaffelse af afgiften på rugbrød.",
+      "title": "Forslag til lov om ændring af lov om forskellige forbrugsafgifter. (Afskaffelse af afgiften på rugbrød). [Fiktivt eksempel]",
+      "resume": "",
+      "session": "2026-27",
+      "url": null
+    },
+    "counts": {
+      "for": 135,
+      "against": 0,
+      "neither": 3,
+      "absent": 41
+    },
+    "votes": [
+      {
+        "mpId": 1,
+        "name": "Bjørn Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 2,
+        "name": "Ane Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 3,
+        "name": "Sofie Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 4,
+        "name": "Malthe Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 5,
+        "name": "Oskar Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 6,
+        "name": "Freja Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 7,
+        "name": "Signe Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 8,
+        "name": "Frederik Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 9,
+        "name": "Mette Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 10,
+        "name": "Astrid Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 11,
+        "name": "Ane Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 12,
+        "name": "Ane Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 13,
+        "name": "Astrid Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 14,
+        "name": "Mette Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 15,
+        "name": "Ida Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 16,
+        "name": "Søren Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 17,
+        "name": "Freja Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 18,
+        "name": "Signe Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 19,
+        "name": "Ane Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 20,
+        "name": "Rasmus Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 21,
+        "name": "Villads Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 22,
+        "name": "Jørgen Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 23,
+        "name": "Malthe Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 24,
+        "name": "Maja Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 25,
+        "name": "Emil Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 26,
+        "name": "Lærke Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 27,
+        "name": "Søren Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 28,
+        "name": "Anders Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 29,
+        "name": "Villads Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 30,
+        "name": "Oskar Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 31,
+        "name": "Anders Bæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 32,
+        "name": "Jørgen Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 33,
+        "name": "Jørgen Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 34,
+        "name": "Rasmus Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 35,
+        "name": "Jørgen Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 36,
+        "name": "Frederik Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 37,
+        "name": "Ida Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 38,
+        "name": "Bjørn Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 39,
+        "name": "Oskar Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 40,
+        "name": "Rasmus Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 41,
+        "name": "Sofie Sørensen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 42,
+        "name": "Signe Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 43,
+        "name": "Malthe Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 44,
+        "name": "Malthe Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 45,
+        "name": "Åse Ravn",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 46,
+        "name": "Villads Dalsgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 47,
+        "name": "Mette Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 48,
+        "name": "Kirsten Skov",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 49,
+        "name": "Freja Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 50,
+        "name": "Lærke Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 51,
+        "name": "Mikkel Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 52,
+        "name": "Signe Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 53,
+        "name": "Ida Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 54,
+        "name": "Ane Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 55,
+        "name": "Bjørn Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 56,
+        "name": "Malthe Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 57,
+        "name": "Bjørn Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 58,
+        "name": "Astrid Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 59,
+        "name": "Astrid Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 60,
+        "name": "Bjørn Lindholm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 61,
+        "name": "Mikkel Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 62,
+        "name": "Villads Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 63,
+        "name": "Emil Nørgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 64,
+        "name": "Ane Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 65,
+        "name": "Åse Bæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 66,
+        "name": "Ida Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 67,
+        "name": "Villads Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 68,
+        "name": "Signe Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 69,
+        "name": "Rasmus Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 70,
+        "name": "Søren Ravn",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 71,
+        "name": "Maja Thygesen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 72,
+        "name": "Maja Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 73,
+        "name": "Villads Højlund",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 74,
+        "name": "Frederik Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 75,
+        "name": "Åse Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 76,
+        "name": "Frederik Aagaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 77,
+        "name": "Maja Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 78,
+        "name": "Astrid Skov",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 79,
+        "name": "Anders Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 80,
+        "name": "Ane Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 81,
+        "name": "Sofie Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 82,
+        "name": "Åse Sørensen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 83,
+        "name": "Jørgen Nørgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 84,
+        "name": "Kirsten Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 85,
+        "name": "Malthe Højlund",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 86,
+        "name": "Signe Grønbæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 87,
+        "name": "Anders Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 88,
+        "name": "Kirsten Thygesen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 89,
+        "name": "Oskar Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 90,
+        "name": "Signe Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 91,
+        "name": "Mette Aagaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 92,
+        "name": "Jørgen Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 93,
+        "name": "Malthe Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 94,
+        "name": "Kirsten Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 95,
+        "name": "Malthe Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 96,
+        "name": "Maja Vestergård",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 97,
+        "name": "Kirsten Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 98,
+        "name": "Oskar Sørensen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 99,
+        "name": "Ane Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 100,
+        "name": "Rasmus Østergaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 101,
+        "name": "Freja Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 102,
+        "name": "Sofie Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 103,
+        "name": "Jørgen Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 104,
+        "name": "Ane Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 105,
+        "name": "Mette Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 106,
+        "name": "Emil Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 107,
+        "name": "Maja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 108,
+        "name": "Lærke Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 109,
+        "name": "Freja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 110,
+        "name": "Signe Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 111,
+        "name": "Frederik Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 112,
+        "name": "Oskar Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 113,
+        "name": "Maja Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 114,
+        "name": "Emil Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 115,
+        "name": "Ida Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 116,
+        "name": "Bjørn Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 117,
+        "name": "Emil Vestergård",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 118,
+        "name": "Lærke Aagaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 119,
+        "name": "Jørgen Ravn",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 120,
+        "name": "Villads Møller",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 121,
+        "name": "Bjørn Skov",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 122,
+        "name": "Frederik Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 123,
+        "name": "Bjørn Højlund",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 124,
+        "name": "Freja Sørensen",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 125,
+        "name": "Kirsten Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 126,
+        "name": "Astrid Dalsgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 127,
+        "name": "Oskar Østergaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 128,
+        "name": "Rasmus Kjær",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 129,
+        "name": "Maja Nørgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 130,
+        "name": "Bjørn Ravn",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 131,
+        "name": "Malthe Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 132,
+        "name": "Rasmus Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 133,
+        "name": "Astrid Vestergård",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 134,
+        "name": "Anders Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 135,
+        "name": "Åse Kjær",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 136,
+        "name": "Signe Dalsgaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 137,
+        "name": "Jørgen Sørensen",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 138,
+        "name": "Sofie Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 139,
+        "name": "Bjørn Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 140,
+        "name": "Søren Østergaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 141,
+        "name": "Maja Bæk",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 142,
+        "name": "Ida Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 143,
+        "name": "Freja Møller",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 144,
+        "name": "Mikkel Ravn",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 145,
+        "name": "Bjørn Grønbæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 146,
+        "name": "Mette Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 147,
+        "name": "Lærke Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 148,
+        "name": "Villads Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 149,
+        "name": "Freja Nørgaard",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 150,
+        "name": "Sofie Thygesen",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 151,
+        "name": "Villads Bæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 152,
+        "name": "Jørgen Holm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 153,
+        "name": "Mette Dalsgaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 154,
+        "name": "Sofie Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 155,
+        "name": "Frederik Sørensen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 156,
+        "name": "Mette Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 157,
+        "name": "Maja Aagaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 158,
+        "name": "Emil Skov",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 159,
+        "name": "Jørgen Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 160,
+        "name": "Freja Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 161,
+        "name": "Lærke Thygesen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 162,
+        "name": "Kirsten Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 163,
+        "name": "Åse Østergaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 164,
+        "name": "Ida Thygesen",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 165,
+        "name": "Sofie Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 166,
+        "name": "Jørgen Møller",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 167,
+        "name": "Oskar Nørgaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 168,
+        "name": "Åse Dalsgaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 169,
+        "name": "Rasmus Vestergård",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 170,
+        "name": "Malthe Aagaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 171,
+        "name": "Mette Kjær",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 172,
+        "name": "Anders Østergaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 173,
+        "name": "Oskar Kjær",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 174,
+        "name": "Oskar Thygesen",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 175,
+        "name": "Kirsten Kjær",
+        "party": "IA",
+        "partyName": "Inuit Ataqatigiit",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 176,
+        "name": "Ida Ravn",
+        "party": "N",
+        "partyName": "Naleraq",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 177,
+        "name": "Emil Dalsgaard",
+        "party": "SP",
+        "partyName": "Sambandsflokkurin",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 178,
+        "name": "Anders Skov",
+        "party": "JF",
+        "partyName": "Javnaðarflokkurin",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 179,
+        "name": "Rasmus Møller",
+        "party": "UFG",
+        "partyName": "Uden for folketingsgrupperne",
+        "photo": null,
+        "vote": "absent"
+      }
+    ]
+  },
+  {
+    "id": 9002,
+    "number": 2,
+    "date": "2026-10-29",
+    "reading": "2. behandling",
+    "type": "Ændringsforslag",
+    "passed": false,
+    "bill": {
+      "number": "B 7",
+      "shortTitle": "Om forsøg med fire dages skoleuge.",
+      "title": "Forslag til folketingsbeslutning om forsøg med fire dages skoleuge på udvalgte folkeskoler. [Fiktivt eksempel]",
+      "resume": "Beslutningsforslaget pålægger regeringen at igangsætte et treårigt forsøg på 20 skoler.",
+      "session": "2026-27",
+      "url": null
+    },
+    "counts": {
+      "for": 31,
+      "against": 98,
+      "neither": 14,
+      "absent": 36
+    },
+    "votes": [
+      {
+        "mpId": 1,
+        "name": "Bjørn Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 2,
+        "name": "Ane Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 3,
+        "name": "Sofie Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 4,
+        "name": "Malthe Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 5,
+        "name": "Oskar Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 6,
+        "name": "Freja Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 7,
+        "name": "Signe Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 8,
+        "name": "Frederik Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 9,
+        "name": "Mette Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 10,
+        "name": "Astrid Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 11,
+        "name": "Ane Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 12,
+        "name": "Ane Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 13,
+        "name": "Astrid Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 14,
+        "name": "Mette Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 15,
+        "name": "Ida Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 16,
+        "name": "Søren Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 17,
+        "name": "Freja Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 18,
+        "name": "Signe Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 19,
+        "name": "Ane Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 20,
+        "name": "Rasmus Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 21,
+        "name": "Villads Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 22,
+        "name": "Jørgen Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 23,
+        "name": "Malthe Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 24,
+        "name": "Maja Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 25,
+        "name": "Emil Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 26,
+        "name": "Lærke Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 27,
+        "name": "Søren Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 28,
+        "name": "Anders Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 29,
+        "name": "Villads Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 30,
+        "name": "Oskar Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 31,
+        "name": "Anders Bæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 32,
+        "name": "Jørgen Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 33,
+        "name": "Jørgen Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 34,
+        "name": "Rasmus Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 35,
+        "name": "Jørgen Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 36,
+        "name": "Frederik Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 37,
+        "name": "Ida Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 38,
+        "name": "Bjørn Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 39,
+        "name": "Oskar Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 40,
+        "name": "Rasmus Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 41,
+        "name": "Sofie Sørensen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 42,
+        "name": "Signe Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 43,
+        "name": "Malthe Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 44,
+        "name": "Malthe Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 45,
+        "name": "Åse Ravn",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 46,
+        "name": "Villads Dalsgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 47,
+        "name": "Mette Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 48,
+        "name": "Kirsten Skov",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 49,
+        "name": "Freja Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 50,
+        "name": "Lærke Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 51,
+        "name": "Mikkel Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 52,
+        "name": "Signe Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 53,
+        "name": "Ida Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 54,
+        "name": "Ane Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 55,
+        "name": "Bjørn Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 56,
+        "name": "Malthe Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 57,
+        "name": "Bjørn Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 58,
+        "name": "Astrid Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 59,
+        "name": "Astrid Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 60,
+        "name": "Bjørn Lindholm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 61,
+        "name": "Mikkel Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 62,
+        "name": "Villads Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 63,
+        "name": "Emil Nørgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 64,
+        "name": "Ane Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 65,
+        "name": "Åse Bæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 66,
+        "name": "Ida Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 67,
+        "name": "Villads Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 68,
+        "name": "Signe Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 69,
+        "name": "Rasmus Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 70,
+        "name": "Søren Ravn",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 71,
+        "name": "Maja Thygesen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 72,
+        "name": "Maja Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 73,
+        "name": "Villads Højlund",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 74,
+        "name": "Frederik Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 75,
+        "name": "Åse Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 76,
+        "name": "Frederik Aagaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 77,
+        "name": "Maja Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 78,
+        "name": "Astrid Skov",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 79,
+        "name": "Anders Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 80,
+        "name": "Ane Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 81,
+        "name": "Sofie Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 82,
+        "name": "Åse Sørensen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 83,
+        "name": "Jørgen Nørgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 84,
+        "name": "Kirsten Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 85,
+        "name": "Malthe Højlund",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 86,
+        "name": "Signe Grønbæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 87,
+        "name": "Anders Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 88,
+        "name": "Kirsten Thygesen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 89,
+        "name": "Oskar Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 90,
+        "name": "Signe Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 91,
+        "name": "Mette Aagaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 92,
+        "name": "Jørgen Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 93,
+        "name": "Malthe Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 94,
+        "name": "Kirsten Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 95,
+        "name": "Malthe Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 96,
+        "name": "Maja Vestergård",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 97,
+        "name": "Kirsten Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 98,
+        "name": "Oskar Sørensen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 99,
+        "name": "Ane Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 100,
+        "name": "Rasmus Østergaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 101,
+        "name": "Freja Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 102,
+        "name": "Sofie Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 103,
+        "name": "Jørgen Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 104,
+        "name": "Ane Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 105,
+        "name": "Mette Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 106,
+        "name": "Emil Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 107,
+        "name": "Maja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 108,
+        "name": "Lærke Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 109,
+        "name": "Freja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 110,
+        "name": "Signe Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 111,
+        "name": "Frederik Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 112,
+        "name": "Oskar Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 113,
+        "name": "Maja Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 114,
+        "name": "Emil Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 115,
+        "name": "Ida Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 116,
+        "name": "Bjørn Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 117,
+        "name": "Emil Vestergård",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 118,
+        "name": "Lærke Aagaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 119,
+        "name": "Jørgen Ravn",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 120,
+        "name": "Villads Møller",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 121,
+        "name": "Bjørn Skov",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 122,
+        "name": "Frederik Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 123,
+        "name": "Bjørn Højlund",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 124,
+        "name": "Freja Sørensen",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 125,
+        "name": "Kirsten Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 126,
+        "name": "Astrid Dalsgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 127,
+        "name": "Oskar Østergaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 128,
+        "name": "Rasmus Kjær",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 129,
+        "name": "Maja Nørgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 130,
+        "name": "Bjørn Ravn",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 131,
+        "name": "Malthe Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 132,
+        "name": "Rasmus Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 133,
+        "name": "Astrid Vestergård",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 134,
+        "name": "Anders Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 135,
+        "name": "Åse Kjær",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 136,
+        "name": "Signe Dalsgaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 137,
+        "name": "Jørgen Sørensen",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 138,
+        "name": "Sofie Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 139,
+        "name": "Bjørn Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 140,
+        "name": "Søren Østergaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 141,
+        "name": "Maja Bæk",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 142,
+        "name": "Ida Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 143,
+        "name": "Freja Møller",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 144,
+        "name": "Mikkel Ravn",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 145,
+        "name": "Bjørn Grønbæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 146,
+        "name": "Mette Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 147,
+        "name": "Lærke Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 148,
+        "name": "Villads Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 149,
+        "name": "Freja Nørgaard",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 150,
+        "name": "Sofie Thygesen",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 151,
+        "name": "Villads Bæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 152,
+        "name": "Jørgen Holm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 153,
+        "name": "Mette Dalsgaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 154,
+        "name": "Sofie Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 155,
+        "name": "Frederik Sørensen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 156,
+        "name": "Mette Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 157,
+        "name": "Maja Aagaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 158,
+        "name": "Emil Skov",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 159,
+        "name": "Jørgen Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 160,
+        "name": "Freja Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 161,
+        "name": "Lærke Thygesen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 162,
+        "name": "Kirsten Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 163,
+        "name": "Åse Østergaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 164,
+        "name": "Ida Thygesen",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 165,
+        "name": "Sofie Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 166,
+        "name": "Jørgen Møller",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 167,
+        "name": "Oskar Nørgaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 168,
+        "name": "Åse Dalsgaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 169,
+        "name": "Rasmus Vestergård",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 170,
+        "name": "Malthe Aagaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 171,
+        "name": "Mette Kjær",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 172,
+        "name": "Anders Østergaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 173,
+        "name": "Oskar Kjær",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 174,
+        "name": "Oskar Thygesen",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 175,
+        "name": "Kirsten Kjær",
+        "party": "IA",
+        "partyName": "Inuit Ataqatigiit",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 176,
+        "name": "Ida Ravn",
+        "party": "N",
+        "partyName": "Naleraq",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 177,
+        "name": "Emil Dalsgaard",
+        "party": "SP",
+        "partyName": "Sambandsflokkurin",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 178,
+        "name": "Anders Skov",
+        "party": "JF",
+        "partyName": "Javnaðarflokkurin",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 179,
+        "name": "Rasmus Møller",
+        "party": "UFG",
+        "partyName": "Uden for folketingsgrupperne",
+        "photo": null,
+        "vote": "neither"
+      }
+    ]
+  },
+  {
+    "id": 9001,
+    "number": 1,
+    "date": "2026-10-08",
+    "reading": "Behandling",
+    "type": "Forslag til vedtagelse",
+    "passed": false,
+    "bill": {
+      "number": "V 1",
+      "shortTitle": "Om statsministerens åbningsredegørelse.",
+      "title": "Folketinget konstaterer, at flere færgeafgange til de små øer styrker sammenhængen i hele Danmark. [Fiktivt eksempel]",
+      "resume": "",
+      "session": "2026-27",
+      "url": null
+    },
+    "counts": {
+      "for": 52,
+      "against": 63,
+      "neither": 14,
+      "absent": 50
+    },
+    "votes": [
+      {
+        "mpId": 1,
+        "name": "Bjørn Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 2,
+        "name": "Ane Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 3,
+        "name": "Sofie Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 4,
+        "name": "Malthe Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 5,
+        "name": "Oskar Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 6,
+        "name": "Freja Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 7,
+        "name": "Signe Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 8,
+        "name": "Frederik Kjær",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 9,
+        "name": "Mette Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 10,
+        "name": "Astrid Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 11,
+        "name": "Ane Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 12,
+        "name": "Ane Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 13,
+        "name": "Astrid Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 14,
+        "name": "Mette Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 15,
+        "name": "Ida Østergaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 16,
+        "name": "Søren Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 17,
+        "name": "Freja Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 18,
+        "name": "Signe Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 19,
+        "name": "Ane Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 20,
+        "name": "Rasmus Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 21,
+        "name": "Villads Skov",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 22,
+        "name": "Jørgen Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 23,
+        "name": "Malthe Sørensen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 24,
+        "name": "Maja Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 25,
+        "name": "Emil Møller",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 26,
+        "name": "Lærke Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 27,
+        "name": "Søren Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 28,
+        "name": "Anders Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 29,
+        "name": "Villads Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 30,
+        "name": "Oskar Grønbæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 31,
+        "name": "Anders Bæk",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 32,
+        "name": "Jørgen Højlund",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 33,
+        "name": "Jørgen Thygesen",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 34,
+        "name": "Rasmus Nørgaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 35,
+        "name": "Jørgen Lindholm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 36,
+        "name": "Frederik Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 37,
+        "name": "Ida Aagaard",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 38,
+        "name": "Bjørn Holm",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 39,
+        "name": "Oskar Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 40,
+        "name": "Rasmus Ravn",
+        "party": "S",
+        "partyName": "Socialdemokratiet",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 41,
+        "name": "Sofie Sørensen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 42,
+        "name": "Signe Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 43,
+        "name": "Malthe Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 44,
+        "name": "Malthe Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 45,
+        "name": "Åse Ravn",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 46,
+        "name": "Villads Dalsgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 47,
+        "name": "Mette Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 48,
+        "name": "Kirsten Skov",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 49,
+        "name": "Freja Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 50,
+        "name": "Lærke Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 51,
+        "name": "Mikkel Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 52,
+        "name": "Signe Bæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 53,
+        "name": "Ida Nørgaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 54,
+        "name": "Ane Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 55,
+        "name": "Bjørn Møller",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 56,
+        "name": "Malthe Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 57,
+        "name": "Bjørn Thygesen",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 58,
+        "name": "Astrid Grønbæk",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 59,
+        "name": "Astrid Østergaard",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 60,
+        "name": "Bjørn Lindholm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 61,
+        "name": "Mikkel Højlund",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 62,
+        "name": "Villads Holm",
+        "party": "SF",
+        "partyName": "Socialistisk Folkeparti",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 63,
+        "name": "Emil Nørgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 64,
+        "name": "Ane Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 65,
+        "name": "Åse Bæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 66,
+        "name": "Ida Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 67,
+        "name": "Villads Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 68,
+        "name": "Signe Vestergård",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 69,
+        "name": "Rasmus Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 70,
+        "name": "Søren Ravn",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 71,
+        "name": "Maja Thygesen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 72,
+        "name": "Maja Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 73,
+        "name": "Villads Højlund",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 74,
+        "name": "Frederik Dalsgaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 75,
+        "name": "Åse Lindholm",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 76,
+        "name": "Frederik Aagaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 77,
+        "name": "Maja Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 78,
+        "name": "Astrid Skov",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 79,
+        "name": "Anders Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 80,
+        "name": "Ane Østergaard",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 81,
+        "name": "Sofie Grønbæk",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 82,
+        "name": "Åse Sørensen",
+        "party": "V",
+        "partyName": "Venstre",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 83,
+        "name": "Jørgen Nørgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 84,
+        "name": "Kirsten Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 85,
+        "name": "Malthe Højlund",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 86,
+        "name": "Signe Grønbæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 87,
+        "name": "Anders Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 88,
+        "name": "Kirsten Thygesen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 89,
+        "name": "Oskar Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 90,
+        "name": "Signe Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 91,
+        "name": "Mette Aagaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 92,
+        "name": "Jørgen Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 93,
+        "name": "Malthe Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 94,
+        "name": "Kirsten Holm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 95,
+        "name": "Malthe Bæk",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 96,
+        "name": "Maja Vestergård",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 97,
+        "name": "Kirsten Dalsgaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 98,
+        "name": "Oskar Sørensen",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 99,
+        "name": "Ane Lindholm",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 100,
+        "name": "Rasmus Østergaard",
+        "party": "DF",
+        "partyName": "Dansk Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 101,
+        "name": "Freja Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 102,
+        "name": "Sofie Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 103,
+        "name": "Jørgen Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 104,
+        "name": "Ane Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 105,
+        "name": "Mette Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 106,
+        "name": "Emil Højlund",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 107,
+        "name": "Maja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 108,
+        "name": "Lærke Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 109,
+        "name": "Freja Kjær",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 110,
+        "name": "Signe Thygesen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 111,
+        "name": "Frederik Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 112,
+        "name": "Oskar Dalsgaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 113,
+        "name": "Maja Skov",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 114,
+        "name": "Emil Aagaard",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 115,
+        "name": "Ida Grønbæk",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 116,
+        "name": "Bjørn Sørensen",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 117,
+        "name": "Emil Vestergård",
+        "party": "LA",
+        "partyName": "Liberal Alliance",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 118,
+        "name": "Lærke Aagaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 119,
+        "name": "Jørgen Ravn",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 120,
+        "name": "Villads Møller",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 121,
+        "name": "Bjørn Skov",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 122,
+        "name": "Frederik Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 123,
+        "name": "Bjørn Højlund",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 124,
+        "name": "Freja Sørensen",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 125,
+        "name": "Kirsten Bæk",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 126,
+        "name": "Astrid Dalsgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 127,
+        "name": "Oskar Østergaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 128,
+        "name": "Rasmus Kjær",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 129,
+        "name": "Maja Nørgaard",
+        "party": "M",
+        "partyName": "Moderaterne",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 130,
+        "name": "Bjørn Ravn",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 131,
+        "name": "Malthe Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 132,
+        "name": "Rasmus Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 133,
+        "name": "Astrid Vestergård",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 134,
+        "name": "Anders Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 135,
+        "name": "Åse Kjær",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 136,
+        "name": "Signe Dalsgaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 137,
+        "name": "Jørgen Sørensen",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 138,
+        "name": "Sofie Lindholm",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 139,
+        "name": "Bjørn Aagaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 140,
+        "name": "Søren Østergaard",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 141,
+        "name": "Maja Bæk",
+        "party": "KF",
+        "partyName": "Det Konservative Folkeparti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 142,
+        "name": "Ida Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 143,
+        "name": "Freja Møller",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 144,
+        "name": "Mikkel Ravn",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 145,
+        "name": "Bjørn Grønbæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 146,
+        "name": "Mette Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 147,
+        "name": "Lærke Skov",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 148,
+        "name": "Villads Lindholm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 149,
+        "name": "Freja Nørgaard",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 150,
+        "name": "Sofie Thygesen",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 151,
+        "name": "Villads Bæk",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 152,
+        "name": "Jørgen Holm",
+        "party": "EL",
+        "partyName": "Enhedslisten",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 153,
+        "name": "Mette Dalsgaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 154,
+        "name": "Sofie Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 155,
+        "name": "Frederik Sørensen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 156,
+        "name": "Mette Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 157,
+        "name": "Maja Aagaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 158,
+        "name": "Emil Skov",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 159,
+        "name": "Jørgen Østergaard",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 160,
+        "name": "Freja Bæk",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 161,
+        "name": "Lærke Thygesen",
+        "party": "DD",
+        "partyName": "Danmarksdemokraterne",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 162,
+        "name": "Kirsten Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 163,
+        "name": "Åse Østergaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 164,
+        "name": "Ida Thygesen",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 165,
+        "name": "Sofie Ravn",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 166,
+        "name": "Jørgen Møller",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 167,
+        "name": "Oskar Nørgaard",
+        "party": "RV",
+        "partyName": "Radikale Venstre",
+        "photo": null,
+        "vote": "for"
+      },
+      {
+        "mpId": 168,
+        "name": "Åse Dalsgaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 169,
+        "name": "Rasmus Vestergård",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 170,
+        "name": "Malthe Aagaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 171,
+        "name": "Mette Kjær",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 172,
+        "name": "Anders Østergaard",
+        "party": "ALT",
+        "partyName": "Alternativet",
+        "photo": null,
+        "vote": "neither"
+      },
+      {
+        "mpId": 173,
+        "name": "Oskar Kjær",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "against"
+      },
+      {
+        "mpId": 174,
+        "name": "Oskar Thygesen",
+        "party": "BP",
+        "partyName": "Borgernes Parti",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 175,
+        "name": "Kirsten Kjær",
+        "party": "IA",
+        "partyName": "Inuit Ataqatigiit",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 176,
+        "name": "Ida Ravn",
+        "party": "N",
+        "partyName": "Naleraq",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 177,
+        "name": "Emil Dalsgaard",
+        "party": "SP",
+        "partyName": "Sambandsflokkurin",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 178,
+        "name": "Anders Skov",
+        "party": "JF",
+        "partyName": "Javnaðarflokkurin",
+        "photo": null,
+        "vote": "absent"
+      },
+      {
+        "mpId": 179,
+        "name": "Rasmus Møller",
+        "party": "UFG",
+        "partyName": "Uden for folketingsgrupperne",
+        "photo": null,
+        "vote": "absent"
+      }
+    ]
+  }
+]

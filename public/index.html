@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folketingets afstemninger</title>
+  <!-- An empty icon, so the browser does not ask the server for /favicon.ico. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Spring til indhold</a>
+
+  <header class="site-header">
+    <h1><a href="#">Folketingets afstemninger</a></h1>
+    <p>Se hvordan hvert medlem af Folketinget har stemt.</p>
+  </header>
+
+  <main id="main">
+    <!-- View 1: the list of votes -->
+    <section id="list-view" aria-labelledby="list-heading">
+      <div class="view-header">
+        <h2 id="list-heading" tabindex="-1">Afstemninger</h2>
+        <button id="refresh-button" class="button" type="button">Opdater</button>
+      </div>
+
+      <p id="list-range" class="list-range"></p>
+
+      <p id="source-note" class="note" hidden>
+        Viser testdata. Sæt <code>DATA_SOURCE=real</code> i <code>.env</code> for rigtige afstemninger.
+      </p>
+
+      <div class="search">
+        <label class="search__label" for="vote-search">Søg i afstemninger</label>
+        <input id="vote-search" class="search__input" type="search"
+               placeholder="F.eks. L 36, moms eller vedtaget" autocomplete="off">
+        <p id="search-status" class="search__status" role="status"></p>
+      </div>
+
+      <!-- Screen readers announce changes to this text (role="status"). -->
+      <p id="list-status" class="visually-hidden" role="status"></p>
+
+      <ul id="vote-list" class="vote-list"></ul>
+      <div id="list-message" class="message" hidden></div>
+    </section>
+
+    <!-- View 2: one vote. voteDetail.js fills #detail-content. -->
+    <section id="detail-view" hidden>
+      <p class="back-link"><a href="#">← Alle afstemninger</a></p>
+      <p id="detail-status" class="visually-hidden" role="status"></p>
+      <div id="detail-content"></div>
+      <div id="detail-message" class="message" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Data: <a href="https://www.ft.dk/da/dokumenter/aabne_data">Folketingets Åbne Data</a>
+  </footer>
+
+  <!-- type="module" lets our JS files use import/export, just like the backend. -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
