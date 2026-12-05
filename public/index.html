@@ -12,7 +12,7 @@
   <a class="skip-link" href="#afstemninger">Spring til afstemningerne</a>
 
   <!-- The front page: a full-screen photo of the chamber with the title on
-       top. It is hidden while a single vote is open (see main.js). -->
+       top. It is hidden on the other two pages (see main.js). -->
   <header class="hero" id="hero">
     <nav class="hero__nav" aria-label="Genveje">
       <ul class="hero__links">
@@ -69,19 +69,50 @@
       <div id="detail-content"></div>
       <div id="detail-message" class="message" hidden></div>
     </section>
+
+    <!-- View 3: the about page, reached from the "OM" link on the front page. -->
+    <section id="about-view" class="about" aria-labelledby="about-heading" hidden>
+      <p class="back-link"><a href="#">← Forsiden</a></p>
+      <h2 id="about-heading" tabindex="-1">Om siden</h2>
+
+      <p class="about__lead">
+        Et uofficielt hobbyprojekt, der viser hvordan hvert af Folketingets
+        179 medlemmer har stemt om hvert forslag.
+      </p>
+
+      <h3>Hvor kommer tallene fra?</h3>
+      <p>
+        Alle tal kommer direkte fra
+        <a href="https://www.ft.dk/da/dokumenter/aabne_data">Folketingets Åbne Data</a>,
+        Folketingets eget officielle API, og opdateres automatisk. Siden henter
+        intet andet steds fra, og der er ingen tal skrevet ind i hånden.
+      </p>
+
+      <h3>Hvad mangler?</h3>
+      <p>
+        Nogle afstemninger er ikke med, og det skyldes datakilden, ikke siden:
+        rent procedurelle afstemninger, som valget af formand, offentliggøres
+        ikke i Åbne Data, fordi de ikke hænger på en sag.
+      </p>
+      <p>
+        Partiet, der står ved et medlem, er det parti vedkommende sidder for
+        i dag. Har nogen skiftet parti, vises det nye parti også ved ældre
+        afstemninger.
+      </p>
+
+      <h3>Billeder og kreditering</h3>
+      <p class="about__credit">
+        Foto på forsiden:
+        <a href="https://commons.wikimedia.org/wiki/File:Folketingssalen_p%C3%A5_Christiansborg.jpg">Folketingssalen på Christiansborg</a>
+        af Peter Leth, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.
+        Siden viser ikke portrætter af medlemmerne, fordi ft.dk ikke tillader
+        dem vist andre steder; i stedet står medlemmets initialer.
+      </p>
+    </section>
   </main>
 
-  <footer class="site-footer" id="om">
-    <h2>Om siden</h2>
-    <p>
-      Et uofficielt hobbyprojekt. Alle tal kommer direkte fra
-      <a href="https://www.ft.dk/da/dokumenter/aabne_data">Folketingets Åbne Data</a>
-      og opdateres automatisk.
-    </p>
-    <p class="site-footer__credit">
-      Foto: <a href="https://commons.wikimedia.org/wiki/File:Folketingssalen_p%C3%A5_Christiansborg.jpg">Folketingssalen på Christiansborg</a>
-      af Peter Leth, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.
-    </p>
+  <footer class="site-footer">
+    <p><a href="#om">Om siden</a></p>
   </footer>
 
   <!-- type="module" lets our JS files use import/export, just like the backend. -->

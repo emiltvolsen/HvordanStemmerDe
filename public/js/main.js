@@ -4,11 +4,14 @@
 import { fetchVotes } from './api.js';
 import { formatDate, renderMessage } from './dom.js';
 import { showVote } from './voteDetail.js';
+import { parallax, reveal } from './reveal.js';
 import { renderSkeletons, renderVotes } from './voteList.js';
 import { makeVoteMatcher } from './voteSearch.js';
 
 const listView = document.querySelector('#list-view');
 const detailView = document.querySelector('#detail-view');
+const aboutView = document.querySelector('#about-view');
+const footer = document.querySelector('.site-footer');
 const listEl = document.querySelector('#vote-list');
 const messageEl = document.querySelector('#list-message');
 const statusEl = document.querySelector('#list-status');
@@ -90,6 +93,8 @@ function applySearch() {
   } else {
     messageEl.hidden = true;
     renderVotes(listEl, matches);
+    // The fresh cards start faded out and slide up as they scroll into view.
+    reveal(listEl.children);
   }
 }
 
@@ -97,35 +102,57 @@ searchInput.addEventListener('input', applySearch);
 
 // ---------- Switching views ----------
 
-// The part of the address after "#" decides what we show:
-//   (nothing)     → the list
+// The part of the address after "#" decides which of the three pages we show:
+//   (nothing)     → the front page and the list
 //   #vote/10614   → that vote
+//   #om           → the about page
 // The browser's back button works for free, because changing the hash adds
 // a history entry and fires the "hashchange" event.
-let cameFromVote = false;
+
+// Which page the previous hash pointed at, so we only scroll to the top
+// when we have actually moved from one page to another. #afstemninger is
+// an ordinary link down the front page, so it counts as the front page.
+let currentPage = null;
+
+function pageFromHash() {
+  const match = location.hash.match(/^#vote\/(\d+)$/);
+  if (match) return { name: 'vote', id: Number(match[1]) };
+  if (location.hash === '#om') return { name: 'about' };
+  return { name: 'front' };
+}
 
 function showCurrentView() {
-  const match = location.hash.match(/^#vote\/(\d+)$/);
-  const onVote = Boolean(match);
+  const page = pageFromHash();
+  const moved = page.name !== currentPage;
 
-  listView.hidden = onVote;
-  detailView.hidden = !onVote;
-  hero.hidden = onVote; // the front-page photo belongs to the list only
+  // Exactly one of the three is on screen at a time; the hero belongs
+  // to the front page only.
+  hero.hidden = page.name !== 'front';
+  listView.hidden = page.name !== 'front';
+  detailView.hidden = page.name !== 'vote';
+  aboutView.hidden = page.name !== 'about';
+  // The footer only holds a link to the about page, so it is in the way there.
+  footer.hidden = page.name === 'about';
 
-  if (onVote) {
-    showVote(Number(match[1]));
-    window.scrollTo(0, 0);
+  if (page.name === 'vote') {
+    showVote(page.id);
+  } else if (page.name === 'about') {
+    document.title = 'Om siden – Hvordan stemmer de?';
   } else {
     document.title = 'Hvordan stemmer de?';
-    // Coming back from a vote: back to the top, focus on the list heading.
-    // Other hashes (#afstemninger, #om) are ordinary links on this page, so
-    // we leave the scrolling to the browser.
-    if (cameFromVote) {
-      window.scrollTo(0, 0);
+  }
+
+  // A new page starts at the top, with the keyboard on its heading.
+  // Staying on the front page (clicking "AFSTEMNINGER") must not do this,
+  // or we would undo the browser's own jump down to the list.
+  if (moved) {
+    window.scrollTo(0, 0);
+    if (page.name === 'about') document.querySelector('#about-heading').focus();
+    if (page.name === 'front' && currentPage !== null) {
       document.querySelector('#list-heading').focus();
     }
   }
-  cameFromVote = onVote;
+  currentPage = page.name;
 }
 
 // The "SØG" link jumps to the list and puts the cursor in the search box.
@@ -137,5 +164,11 @@ document.querySelector('#search-link').addEventListener('click', () => {
 
 window.addEventListener('hashchange', showCurrentView);
 
+// ---------- Start ----------
+
 showCurrentView();
+parallax(hero);
+// The block above the list slides in too, so the front page and the list
+// below it feel like one piece of movement.
+reveal(document.querySelectorAll('#list-view > .view-header, #list-view > .search'));
 loadList();

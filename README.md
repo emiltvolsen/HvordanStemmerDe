@@ -3,6 +3,7 @@
 A small web app that shows how each of the 179 members of the Danish Parliament
 (Folketinget) voted on each bill.
 
+- A front page with a full-screen photo of the chamber, linking down to the list.
 - A list of every vote in the current parliamentary session, searchable by bill number or words in the title.
 - A page per vote with a "hemicycle" (half circle of seats) coloured and marked by vote.
 - A party breakdown table, bill details with a link to ft.dk, and search by MP name or party.
@@ -51,6 +52,17 @@ the data into simple JSON, and remembers it.
 | `GET /api/votes`      | `{ source, votes: [...] }` – the list, newest first, without MPs |
 | `GET /api/votes/:id`  | One vote, including a `votes` array with one row per MP          |
 
+### The three pages
+
+One HTML file, three views, picked by the part of the address after `#`
+(see `showCurrentView` in `public/js/main.js`):
+
+| Address        | Page                          |
+|----------------|-------------------------------|
+| (nothing)      | the front page and the list   |
+| `#vote/10614`  | one vote                      |
+| `#om`          | about the site                |
+
 Errors are always JSON: `{ "error": "..." }` with status 400, 404, 500 or 502
 (502 = Folketingets API failed).
 
@@ -78,6 +90,7 @@ public/
     voteList.js         the list of votes
     voteSearch.js       search on the list page
     voteDetail.js       the page for one vote
+    reveal.js           fade-in-on-scroll + the hero's parallax
     hemicycle.js        seat geometry + SVG + keyboard/mouse handling
     tooltip.js          the card shown next to a seat
     partyBar.js         the party table
@@ -115,7 +128,8 @@ data in `normalise.js`, otherwise old saved votes keep the old shape.
   tooltip.
 - Every seat has a text label for screen readers, e.g. "Mona Juul, KF: Fravær".
 - Loading, errors and search results are announced through `role="status"` regions.
-- Light and dark mode, and animations are switched off for people who ask for reduced motion.
+- Light and dark mode, and animations (the fade-in on scroll and the hero's parallax) are
+  switched off for people who ask for reduced motion.
 
 ## Known limitations
 

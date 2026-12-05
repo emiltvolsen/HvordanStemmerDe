@@ -98,13 +98,6 @@ main, .site-footer {
 }
 
 
-.site-footer {
-  padding-top: 24px;
-  padding-bottom: 32px;
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
-
 .view-header {
   display: flex;
   align-items: center;
@@ -635,7 +628,11 @@ html { scroll-behavior: smooth; }
   padding: 18px 20px 28px;
   background-image: url("../img/folketingssalen.jpg");
   background-size: cover;
-  background-position: center 38%;
+  /* --hero-drift is set by reveal.js on every scroll frame. The photo
+     slides down a third as fast as the page scrolls up, which reads as
+     depth: the chamber stays put while the title travels away. */
+  --hero-drift: 0px;
+  background-position: center calc(38% + var(--hero-drift));
   color: #fff;
 }
 
@@ -732,8 +729,52 @@ html { scroll-behavior: smooth; }
 /* The hero is always dark, so its focus ring must be visible on dark. */
 .hero :focus-visible { outline-color: #fff; }
 
-/* ---- Footer / about ---- */
-.site-footer { padding-top: 40px; }
-.site-footer h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--text); }
-.site-footer p { margin: 0 0 8px; }
-.site-footer__credit { font-size: 0.8125rem; }
+/* ================= Reveal on scroll ================= */
+/* reveal.js adds .reveal up front and .is-visible the moment the element
+   scrolls into view; the transition between the two states is the effect.
+   --reveal-delay staggers a row of cards so they arrive one by one. */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.6s ease-out var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* A belt-and-braces switch-off: reveal.js already skips the animation for
+   people who ask for reduced motion, but this also covers the moment
+   before the script has run. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- The about page ---- */
+.about { max-width: 62ch; }
+.about h2 { margin: 0 0 10px; }
+.about h3 {
+  margin: 26px 0 6px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.about p { margin: 0 0 10px; }
+.about__lead { font-size: 1.05rem; color: var(--text); }
+.about__credit { font-size: 0.8125rem; }
+
+/* ---- Footer ---- */
+.site-footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.site-footer p { margin: 0; }
