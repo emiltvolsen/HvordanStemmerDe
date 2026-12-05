@@ -21,6 +21,19 @@
   --rejected-bg: #ffebe9;
   --rejected-text: #8c1820;
   --skeleton: #e3e6ea;
+
+  /* The beige band between the two photos, and the text on it. It is the
+     same colour in light and dark mode, like the hero: a band with its own
+     colour scheme rather than part of the page's. */
+  --beige: #e8e0d2;
+  --beige-text: #2a2419;
+  --beige-muted: #5c5243;
+  /* How strongly the close-up photo behind the list is dimmed, so the
+     cards on top of it stay readable. */
+  --photo-veil: rgb(246 247 249 / 0.88);
+  /* The page colour with the colour left in but the opacity taken out, so
+     a gradient can fade from "nothing" to the page background. */
+  --bg-clear: rgb(246 247 249 / 0);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -44,6 +57,9 @@
     --rejected-bg: #4a1a1d;
     --rejected-text: #ffaba8;
     --skeleton: #2a313b;
+
+    --photo-veil: rgb(15 19 24 / 0.85);
+    --bg-clear: rgb(15 19 24 / 0);
   }
 }
 
@@ -90,8 +106,10 @@ a { color: var(--link); }
 }
 .skip-link:focus { top: 8px; }
 
-/* ---------- Page layout ---------- */
-main, .site-footer {
+/* ---------- Page layout ----------
+   Sections run the full width of the window, so they can carry a photo or
+   a colour from edge to edge. .shell is the column of text inside them. */
+.shell {
   max-width: 760px;
   margin: 0 auto;
   padding: 0 16px;
@@ -618,7 +636,13 @@ html { scroll-behavior: smooth; }
 }
 
 .hero {
-  position: relative;
+  /* "sticky" keeps the hero pinned to the top of the window while the page
+     scrolls on. The sections below have their own solid background and a
+     higher z-index, so they slide up over the photo like a sheet of paper
+     over a table. No JavaScript is involved. */
+  position: sticky;
+  top: 0;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -728,6 +752,107 @@ html { scroll-behavior: smooth; }
 
 /* The hero is always dark, so its focus ring must be visible on dark. */
 .hero :focus-visible { outline-color: #fff; }
+
+/* ================= The sliding bands ================= */
+/* main and the footer sit above the pinned hero and hide it as they
+   arrive. Without the background they would be see-through. */
+#main, .site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+}
+
+/* ---- Band 1: the beige introduction ---- */
+.intro {
+  /* Shorter than the window on purpose: a strip of the photo below shows
+     at the bottom, which is what makes you want to keep scrolling. */
+  min-height: 80svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 0;
+  background: var(--beige);
+  color: var(--beige-text);
+}
+.intro__heading {
+  margin: 0 0 14px;
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--beige-text);
+}
+.intro__text {
+  max-width: 54ch;
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--beige-muted);
+}
+.intro__more { margin: 18px 0 0; }
+.intro__more a {
+  color: var(--beige-text);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.intro :focus-visible { outline-color: var(--beige-text); }
+
+/* ---- Band 2: the list, over a close-up of the chamber ---- */
+.list-section {
+  position: relative;
+  /* The top padding clears the beige fade below, so no text ever sits on
+     the half-beige stretch where neither dark nor light text would read. */
+  padding: 215px 0 64px;
+  /* Three layers, top one first:
+     1. the beige melting away over the first 300px, so one band becomes
+        the next instead of meeting it at a hard line,
+     2. a veil in the page's own colour, so the cards stay readable,
+     3. the photograph itself. */
+  background-image:
+    linear-gradient(to bottom, var(--beige) 0, rgb(232 224 210 / 0) 200px),
+    linear-gradient(var(--photo-veil), var(--photo-veil)),
+    url("../img/folketingssalen-naer.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  /* "fixed" measures the photo against the window, not against this very
+     tall section, so it is not stretched and the list scrolls over it. */
+  background-attachment: scroll, fixed, fixed;
+}
+
+/* The photo is small (515px wide), so a slight blur keeps it from looking
+   pixelated when it is stretched across a wide screen — and a background
+   is better out of focus anyway, with the cards sharp on top. */
+.list-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+.list-section > .shell { position: relative; }
+
+/* On a phone the photo cannot stand behind the whole list. A "fixed"
+   background jumps about in Safari as the address bar grows and shrinks,
+   and a scrolling one gets blown up to the height of the list, which on a
+   phone is several screens — you would see one enormous grey chair.
+   So here it is a 520px band at the top that fades into the page instead:
+   beige, then the chamber, then the list on plain background. */
+@media (max-width: 700px) {
+  .list-section {
+    padding-top: 170px;
+    background-image:
+      linear-gradient(to bottom, var(--beige) 0, rgb(232 224 210 / 0) 170px),
+      linear-gradient(to bottom, var(--bg-clear) 300px, var(--bg) 520px),
+      linear-gradient(var(--photo-veil), var(--photo-veil)),
+      url("../img/folketingssalen-naer.jpg");
+    /* Each layer gets its own size, in the same order. "auto 520px" keeps
+       the photo's proportions and makes it 520px tall. */
+    background-size: 100% 520px, 100% 520px, 100% 520px, auto 520px;
+    background-position: center top;
+    background-attachment: scroll;
+  }
+  /* The blur would otherwise carry on down the whole section. */
+  .list-section::before { height: 520px; bottom: auto; }
+}
 
 /* ================= Reveal on scroll ================= */
 /* reveal.js adds .reveal up front and .is-visible the moment the element

@@ -12,6 +12,7 @@ const listView = document.querySelector('#list-view');
 const detailView = document.querySelector('#detail-view');
 const aboutView = document.querySelector('#about-view');
 const footer = document.querySelector('.site-footer');
+const intro = document.querySelector('#intro');
 const listEl = document.querySelector('#vote-list');
 const messageEl = document.querySelector('#list-message');
 const statusEl = document.querySelector('#list-status');
@@ -128,6 +129,7 @@ function showCurrentView() {
   // Exactly one of the three is on screen at a time; the hero belongs
   // to the front page only.
   hero.hidden = page.name !== 'front';
+  intro.hidden = page.name !== 'front';
   listView.hidden = page.name !== 'front';
   detailView.hidden = page.name !== 'vote';
   aboutView.hidden = page.name !== 'about';
@@ -170,5 +172,5 @@ showCurrentView();
 parallax(hero);
 // The block above the list slides in too, so the front page and the list
 // below it feel like one piece of movement.
-reveal(document.querySelectorAll('#list-view > .view-header, #list-view > .search'));
+reveal(document.querySelectorAll('#list-view .view-header, #list-view .search'));
 loadList();

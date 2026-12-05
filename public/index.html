@@ -34,8 +34,29 @@
   </header>
 
   <main id="main">
-    <!-- View 1: the list of votes -->
-    <section id="list-view" aria-labelledby="list-heading">
+    <!-- The beige band. It slides up over the photo as you scroll, and is
+         deliberately a little shorter than the window, so the edge of the
+         next section shows and invites you to keep going. -->
+    <section class="intro" id="intro" aria-labelledby="intro-heading">
+      <div class="shell">
+        <h2 id="intro-heading" class="intro__heading">Hvad er det her?</h2>
+        <p class="intro__text">
+          Folketinget stemmer om hundredvis af forslag hvert år, og hver
+          afstemning er offentlig ned til det enkelte medlem. Men tallene
+          ligger spredt i et API, ikke på en side man kan kigge på.
+        </p>
+        <p class="intro__text">
+          Den her side samler dem. Vælg en afstemning, og du ser salen som
+          den sad den dag: 179 pladser, farvet og mærket efter hvordan hver
+          enkelt stemte.
+        </p>
+        <p class="intro__more"><a href="#om">Mere om projektet →</a></p>
+      </div>
+    </section>
+
+    <!-- View 1: the list of votes, over a close-up of the chamber. -->
+    <section id="list-view" class="list-section" aria-labelledby="list-heading">
+      <div class="shell">
       <span id="afstemninger" class="anchor"></span>
       <div class="view-header">
         <h2 id="list-heading" tabindex="-1">Afstemninger</h2>
@@ -60,10 +81,11 @@
 
       <ul id="vote-list" class="vote-list"></ul>
       <div id="list-message" class="message" hidden></div>
+      </div>
     </section>
 
     <!-- View 2: one vote. voteDetail.js fills #detail-content. -->
-    <section id="detail-view" hidden>
+    <section id="detail-view" class="shell" hidden>
       <p class="back-link"><a href="#">← Alle afstemninger</a></p>
       <p id="detail-status" class="visually-hidden" role="status"></p>
       <div id="detail-content"></div>
@@ -71,7 +93,7 @@
     </section>
 
     <!-- View 3: the about page, reached from the "OM" link on the front page. -->
-    <section id="about-view" class="about" aria-labelledby="about-heading" hidden>
+    <section id="about-view" class="shell about" aria-labelledby="about-heading" hidden>
       <p class="back-link"><a href="#">← Forsiden</a></p>
       <h2 id="about-heading" tabindex="-1">Om siden</h2>
 
@@ -112,7 +134,7 @@
   </main>
 
   <footer class="site-footer">
-    <p><a href="#om">Om siden</a></p>
+    <div class="shell"><p><a href="#om">Om siden</a></p></div>
   </footer>
 
   <!-- type="module" lets our JS files use import/export, just like the backend. -->

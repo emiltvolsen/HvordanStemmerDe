@@ -3,7 +3,8 @@
 A small web app that shows how each of the 179 members of the Danish Parliament
 (Folketinget) voted on each bill.
 
-- A front page with a full-screen photo of the chamber, linking down to the list.
+- A front page that scrolls in three layers: the chamber from above, a beige band
+  introducing the project, and then the list over a close-up of the chamber.
 - A list of every vote in the current parliamentary session, searchable by bill number or words in the title.
 - A page per vote with a "hemicycle" (half circle of seats) coloured and marked by vote.
 - A party breakdown table, bill details with a link to ft.dk, and search by MP name or party.
@@ -133,6 +134,10 @@ data in `normalise.js`, otherwise old saved votes keep the old shape.
 
 ## Known limitations
 
+- **The close-up photo behind the list** (`public/img/folketingssalen-naer.jpg`) came from
+  the project owner, and its licence has not been established. Check it before the site
+  goes anywhere public, or replace it with a freely licensed photo and credit that one on
+  the about page, next to the existing credit for the front-page photo.
 - **No MP photos.** ft.dk does not allow its photos to be shown on other websites, so the
   tooltip shows the MP's initials. The photo address is still in the data; `SHOW_PHOTOS`
   in `public/js/tooltip.js` turns the attempt back on.
