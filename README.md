@@ -134,10 +134,10 @@ data in `normalise.js`, otherwise old saved votes keep the old shape.
 
 ## Known limitations
 
-- **The close-up photo behind the list** (`public/img/folketingssalen-naer.jpg`) came from
-  the project owner, and its licence has not been established. Check it before the site
-  goes anywhere public, or replace it with a freely licensed photo and credit that one on
-  the about page, next to the existing credit for the front-page photo.
+- **The close-up photo behind the list** (`public/img/folketingssalen-naer.jpg`) is by
+  Christoffer Reggild and credited on the about page. The site is public, so make sure
+  there is permission to use it, not only a credit. It is also only 515px wide, which the
+  blur hides; a larger copy would be better.
 - **No MP photos.** ft.dk does not allow its photos to be shown on other websites, so the
   tooltip shows the MP's initials. The photo address is still in the data; `SHOW_PHOTOS`
   in `public/js/tooltip.js` turns the attempt back on.
