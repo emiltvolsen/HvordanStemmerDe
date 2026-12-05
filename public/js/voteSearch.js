@@ -18,6 +18,9 @@ function haystack(vote) {
     vote.reading,
     vote.type,
     vote.bill.session,
+    // who proposed it, so "Samira" or "minister" finds their bills
+    vote.bill.proposedBy?.title,
+    ...(vote.bill.proposedBy?.people || []).map((person) => `${person.name} ${person.party || ''}`),
     vote.passed ? 'vedtaget' : 'forkastet',
     `nr. ${vote.number}`,
   ].filter(Boolean).join(' · '));

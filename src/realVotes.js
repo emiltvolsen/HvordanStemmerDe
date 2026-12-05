@@ -2,7 +2,7 @@
 // cache (remember). votesService.js calls the two exported functions.
 
 import { cached, readCache, writeCache } from './cache.js';
-import { fetchBallots, fetchBallotTypes, fetchCurrentSession, fetchMps, fetchVote, fetchVotesSince, fetchVoteTypes } from './ftApi.js';
+import { fetchBallots, fetchBallotTypes, fetchCaseActors, fetchCurrentSession, fetchMps, fetchVote, fetchVotesSince, fetchVoteTypes } from './ftApi.js';
 import { makeBallotLookup, makeVoteTypeLookup, normaliseMp, normaliseVote } from './normalise.js';
 
 const MINUTE = 60 * 1000;
@@ -59,7 +59,13 @@ async function buildVote(raw) {
   const lookups = await getLookups();
   const ballots = await fetchBallots(raw.id);
   const directory = await getMpDirectory(ballots.map((ballot) => ballot.aktørid));
-  return normaliseVote(raw, ballots, directory, lookups);
+
+  // Who proposed the bill. Not every vote has a case attached, so ask only
+  // when there is one.
+  const caseId = raw.Sagstrin?.Sag?.id;
+  const caseActors = caseId ? await fetchCaseActors(caseId) : [];
+
+  return normaliseVote(raw, ballots, directory, lookups, caseActors);
 }
 
 // Every vote since the session opened, as summaries (no "votes" array).

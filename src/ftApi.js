@@ -92,6 +92,19 @@ export async function fetchVote(id) {
   return page.value[0] || null;
 }
 
+// Who is attached to a case (sag): the proposing minister or MPs, the
+// ministry, the committee it was sent to. A handful of rows per case.
+//
+// The nested $select keeps the answer small: without it each person would
+// arrive with their full 10 KB biography.
+export function fetchCaseActors(caseId) {
+  return fetchAllPages('SagAktør', {
+    $filter: `sagid eq ${caseId}`,
+    $expand: 'Aktør',
+    $select: 'rolleid,Aktør/id,Aktør/navn,Aktør/gruppenavnkort',
+  });
+}
+
 // The 179 "Stemme" rows of one vote: { typeid, aktørid, ... }.
 // We do NOT expand Aktør here: that would download ~1.8 MB of biographies
 // for every single vote. MPs are fetched once, separately (see fetchMps).

@@ -67,7 +67,7 @@ function buildDetail(vote) {
     [`Afstemning nr. ${vote.number}`, vote.type, vote.bill.session && `Samling ${vote.bill.session}`]
       .filter(Boolean).join(' · '));
 
-  const top = [facts, heading, meta, ...billTexts(vote.bill)];
+  const top = [facts, heading, meta, ...proposedBy(vote.bill), ...billTexts(vote.bill)];
 
   if (vote.votes.length === 0) {
     const empty = el('div', 'message');
@@ -98,6 +98,45 @@ function buildDetail(vote) {
     partyHeading,
     renderPartyTable(vote.votes),
   ];
+}
+
+// Who put the bill forward, as a line under the title.
+//
+// A government bill reads "Fremsat af klima-, energi- og forsyningsminister
+// Samira Nawa". A private one lists the MPs behind it; when there are many,
+// they are folded into a <details> so the line stays short.
+const MANY_PROPOSERS = 3;
+
+function proposedBy(bill) {
+  const info = bill.proposedBy;
+  if (!info || info.people.length === 0) return [];
+
+  // "Samira Nawa" or "Mette Thiesen (DF)" when we know the party.
+  const names = info.people.map((person) =>
+    (person.party ? `${person.name} (${person.party})` : person.name));
+
+  if (info.kind === 'government') {
+    const who = info.title ? `${info.title} ${names[0]}` : names[0];
+    return [labelled('Fremsat af', who)];
+  }
+
+  if (names.length <= MANY_PROPOSERS) {
+    return [labelled('Fremsat af', names.join(', '))];
+  }
+
+  const details = el('details', 'detail__text');
+  details.append(
+    el('summary', '', `Fremsat af ${names.length} medlemmer`),
+    el('p', '', names.join(', ')),
+  );
+  return [details];
+}
+
+// "Fremsat af: <text>" as one paragraph.
+function labelled(label, text) {
+  const block = el('p', 'detail__text');
+  block.append(el('strong', '', `${label}: `), text);
+  return block;
 }
 
 // "L 36 B" as a link to the bill's page on ft.dk (or plain text if we have no link).

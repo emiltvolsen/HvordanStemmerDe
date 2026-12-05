@@ -63,12 +63,48 @@ export function billUrl(number, sessionCode) {
   return `https://www.ft.dk/samling/${sessionCode}/${folder}/${number.replaceAll(' ', '')}/index.htm`;
 }
 
+// Roles a person can have on a case (from /api/SagAktørRolle).
+const ROLE_MINISTER_TITLE = 14; // "Minister": the office, e.g. "justitsministeren"
+const ROLE_PRIVATE_PROPOSER = 16; // "Forslagsstiller (priv.)": MPs
+const ROLE_GOVERNMENT_PROPOSER = 19; // "Forslagsstiller (reg.)": the minister
+
+// Who put the bill forward.
+//
+// A government bill has one proposer (role 19) plus the job title (role 14),
+// which together read "klima-, energi- og forsyningsminister Samira Nawa".
+// A private bill has a list of MPs (role 16) and no job title, even though
+// the responsible ministry is listed too — that ministry did not propose it.
+//
+//   actors      – rows from /api/SagAktør for this case
+//   mpDirectory – { [aktørid]: MP }, used to add the party where we know it
+export function normaliseProposedBy(actors, mpDirectory) {
+  const withRole = (roleId) => actors.filter((row) => row.rolleid === roleId);
+
+  const government = withRole(ROLE_GOVERNMENT_PROPOSER);
+  const chosen = government.length > 0 ? government : withRole(ROLE_PRIVATE_PROPOSER);
+  if (chosen.length === 0) return null;
+
+  const people = chosen.map((row) => ({
+    name: row.Aktør?.navn || 'Ukendt',
+    party: mpDirectory[row.Aktør?.id]?.party || null,
+  }));
+
+  return {
+    kind: government.length > 0 ? 'government' : 'private',
+    // "klima-, energi- og forsyningsministeren" → "klima-, energi- og forsyningsminister"
+    title: government.length > 0
+      ? (withRole(ROLE_MINISTER_TITLE)[0]?.Aktør?.gruppenavnkort || null)
+      : null,
+    people,
+  };
+}
+
 // Builds one complete vote.
 //   raw         – an "Afstemning" row with Sagstrin/Sag/Periode expanded
 //   ballots     – its "Stemme" rows
 //   mpDirectory – { [aktørid]: MP } (see realVotes.js)
 //   lookups     – { ballot, voteType } from the two functions above
-export function normaliseVote(raw, ballots, mpDirectory, lookups) {
+export function normaliseVote(raw, ballots, mpDirectory, lookups, caseActors = []) {
   // "?." means "if the thing on the left is missing, give undefined instead
   // of crashing". Some votes might not have a bill attached.
   const step = raw.Sagstrin;
@@ -94,6 +130,7 @@ export function normaliseVote(raw, ballots, mpDirectory, lookups) {
       resume: (bill?.resume || '').trim(),
       session: session?.titel || '',
       sessionCode: session?.kode || '', // e.g. "20261"
+      proposedBy: normaliseProposedBy(caseActors, mpDirectory),
       url: billUrl(bill?.nummer || '', session?.kode),
     },
     counts: countVotes(votes),
