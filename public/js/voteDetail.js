@@ -27,7 +27,7 @@ export async function showVote(id) {
     if (currentId !== id) return;
 
     contentEl.replaceChildren(...buildDetail(vote));
-    document.title = `${vote.bill.number || 'Afstemning'} – Folketingets afstemninger`;
+    document.title = `${vote.bill.number || 'Afstemning'} – Hvordan stemmer de?`;
     statusEl.textContent = 'Afstemning indlæst.';
     // Move keyboard/screen-reader focus to the new heading, so they start
     // reading at the top of the new view rather than where the list was.

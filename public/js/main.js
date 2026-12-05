@@ -14,6 +14,7 @@ const messageEl = document.querySelector('#list-message');
 const statusEl = document.querySelector('#list-status');
 const sourceNote = document.querySelector('#source-note');
 const refreshButton = document.querySelector('#refresh-button');
+const hero = document.querySelector('#hero');
 const rangeEl = document.querySelector('#list-range');
 const searchInput = document.querySelector('#vote-search');
 const searchStatus = document.querySelector('#search-status');
@@ -105,19 +106,34 @@ let cameFromVote = false;
 
 function showCurrentView() {
   const match = location.hash.match(/^#vote\/(\d+)$/);
-  listView.hidden = Boolean(match);
-  detailView.hidden = !match;
+  const onVote = Boolean(match);
 
-  if (match) {
+  listView.hidden = onVote;
+  detailView.hidden = !onVote;
+  hero.hidden = onVote; // the front-page photo belongs to the list only
+
+  if (onVote) {
     showVote(Number(match[1]));
+    window.scrollTo(0, 0);
   } else {
-    document.title = 'Folketingets afstemninger';
-    // Coming back from a vote: put keyboard focus at the top of the list.
-    if (cameFromVote) document.querySelector('#list-heading').focus();
+    document.title = 'Hvordan stemmer de?';
+    // Coming back from a vote: back to the top, focus on the list heading.
+    // Other hashes (#afstemninger, #om) are ordinary links on this page, so
+    // we leave the scrolling to the browser.
+    if (cameFromVote) {
+      window.scrollTo(0, 0);
+      document.querySelector('#list-heading').focus();
+    }
   }
-  cameFromVote = Boolean(match);
-  window.scrollTo(0, 0);
+  cameFromVote = onVote;
 }
+
+// The "SØG" link jumps to the list and puts the cursor in the search box.
+document.querySelector('#search-link').addEventListener('click', () => {
+  // A tiny delay lets the browser finish jumping before we take the focus,
+  // otherwise it scrolls back to wherever the box happens to be.
+  setTimeout(() => document.querySelector('#vote-search').focus(), 300);
+});
 
 window.addEventListener('hashchange', showCurrentView);
 

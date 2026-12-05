@@ -3,22 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Folketingets afstemninger</title>
+  <title>Hvordan stemmer de?</title>
   <!-- An empty icon, so the browser does not ask the server for /favicon.ico. -->
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Spring til indhold</a>
+  <a class="skip-link" href="#afstemninger">Spring til afstemningerne</a>
 
-  <header class="site-header">
-    <h1><a href="#">Folketingets afstemninger</a></h1>
-    <p>Se hvordan hvert medlem af Folketinget har stemt.</p>
+  <!-- The front page: a full-screen photo of the chamber with the title on
+       top. It is hidden while a single vote is open (see main.js). -->
+  <header class="hero" id="hero">
+    <nav class="hero__nav" aria-label="Genveje">
+      <ul class="hero__links">
+        <li><a href="#afstemninger">AFSTEMNINGER</a></li>
+        <li><a href="#afstemninger" id="search-link">SØG</a></li>
+        <li><a href="#om">OM</a></li>
+      </ul>
+      <a class="hero__cta" href="#afstemninger">SE AFSTEMNINGER</a>
+    </nav>
+
+    <div class="hero__content">
+      <h1 class="hero__title">Hvordan stemmer de?</h1>
+      <div class="hero__lead">
+        <p>Se hvordan hvert af Folketingets 179 medlemmer har stemt om hvert
+           forslag — plads for plads, parti for parti.</p>
+        <a class="hero__cta" href="#afstemninger">SE AFSTEMNINGER</a>
+      </div>
+    </div>
   </header>
 
   <main id="main">
     <!-- View 1: the list of votes -->
     <section id="list-view" aria-labelledby="list-heading">
+      <span id="afstemninger" class="anchor"></span>
       <div class="view-header">
         <h2 id="list-heading" tabindex="-1">Afstemninger</h2>
         <button id="refresh-button" class="button" type="button">Opdater</button>
@@ -53,8 +71,17 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    Data: <a href="https://www.ft.dk/da/dokumenter/aabne_data">Folketingets Åbne Data</a>
+  <footer class="site-footer" id="om">
+    <h2>Om siden</h2>
+    <p>
+      Et uofficielt hobbyprojekt. Alle tal kommer direkte fra
+      <a href="https://www.ft.dk/da/dokumenter/aabne_data">Folketingets Åbne Data</a>
+      og opdateres automatisk.
+    </p>
+    <p class="site-footer__credit">
+      Foto: <a href="https://commons.wikimedia.org/wiki/File:Folketingssalen_p%C3%A5_Christiansborg.jpg">Folketingssalen på Christiansborg</a>
+      af Peter Leth, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>.
+    </p>
   </footer>
 
   <!-- type="module" lets our JS files use import/export, just like the backend. -->

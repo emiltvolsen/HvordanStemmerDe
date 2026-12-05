@@ -91,16 +91,12 @@ a { color: var(--link); }
 .skip-link:focus { top: 8px; }
 
 /* ---------- Page layout ---------- */
-.site-header, main, .site-footer {
+main, .site-footer {
   max-width: 760px;
   margin: 0 auto;
   padding: 0 16px;
 }
 
-.site-header { padding-top: 28px; }
-.site-header h1 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
-.site-header h1 a { color: inherit; text-decoration: none; }
-.site-header p { margin: 4px 0 0; color: var(--text-muted); }
 
 .site-footer {
   padding-top: 24px;
@@ -612,3 +608,132 @@ a { color: var(--link); }
   font-size: 0.9rem;
 }
 .list-range:empty { display: none; }
+
+/* ================= Front page hero ================= */
+/* A full-screen photo of the chamber with the title on top of it. */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* An invisible marker the nav links jump to, placed a little above the
+   list so the heading does not end up glued to the top of the window. */
+.anchor {
+  display: block;
+  scroll-margin-top: 24px;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* svh = the *small* viewport height, so phone browser bars cannot push
+     the bottom of the hero out of sight. */
+  min-height: 100svh;
+  padding: 18px 20px 28px;
+  background-image: url("../img/folketingssalen.jpg");
+  background-size: cover;
+  background-position: center 38%;
+  color: #fff;
+}
+
+/* A dark veil over the photo. Without it, white text on a bright photo is
+   unreadable; ::before puts it between the photo and the text. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.25) 35%, rgb(0 0 0 / 0.75) 100%);
+}
+.hero > * { position: relative; } /* keeps the text above the veil */
+
+/* ---- Top bar ---- */
+.hero__nav {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero__links a {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  opacity: 0.9;
+}
+.hero__links a:hover { opacity: 1; text-decoration: underline; }
+
+.hero__cta {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid #fff;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hero__cta:hover { background: #fff; color: #111; }
+
+/* ---- Title block at the bottom ---- */
+.hero__content { margin-top: auto; }
+
+.hero__title {
+  margin: 0;
+  /* clamp(smallest, grows with the window, largest): one line of CSS
+     instead of a breakpoint for every screen size. */
+  font-size: clamp(2.6rem, 11.5vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero__lead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 18px;
+  margin-top: 22px;
+}
+.hero__lead p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* On a phone the lead sits under the title, full width. */
+@media (max-width: 700px) {
+  .hero__lead {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .hero__lead p { max-width: none; }
+  /* Two "se afstemninger" buttons is one too many on a narrow screen;
+     the one in the nav goes, so the links stay on a single line. */
+  .hero__nav > .hero__cta { display: none; }
+}
+
+/* The hero is always dark, so its focus ring must be visible on dark. */
+.hero :focus-visible { outline-color: #fff; }
+
+/* ---- Footer / about ---- */
+.site-footer { padding-top: 40px; }
+.site-footer h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--text); }
+.site-footer p { margin: 0 0 8px; }
+.site-footer__credit { font-size: 0.8125rem; }
