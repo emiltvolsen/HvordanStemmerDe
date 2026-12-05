@@ -138,6 +138,10 @@ data in `normalise.js`, otherwise old saved votes keep the old shape.
   Christoffer Reggild and credited on the about page. The site is public, so make sure
   there is permission to use it, not only a credit. It is also only 515px wide, which the
   blur hides; a larger copy would be better.
+- **The portrait behind the about page** (`public/img/om-baggrund.webp`) is Lars Løkke
+  Rasmussen's old LinkedIn profile picture. It is a named, living politician's photo,
+  used without a known licence and without a credit, on a public site about how he and
+  his colleagues vote. Settle the permission, or swap it, before leaning on it.
 - **No MP photos.** ft.dk does not allow its photos to be shown on other websites, so the
   tooltip shows the MP's initials. The photo address is still in the data; `SHOW_PHOTOS`
   in `public/js/tooltip.js` turns the attempt back on.
