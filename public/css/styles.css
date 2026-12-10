@@ -860,6 +860,53 @@ html { scroll-behavior: smooth; }
   .list-section::before { height: 520px; bottom: auto; }
 }
 
+/* ================= Sliding from one page to the next =================
+   The browser photographs the page before and after the change and gives
+   us two pseudo-elements to animate: ...-old(root) is the page we are
+   leaving, ...-new(root) the one we are going to. By default it fades
+   between them; here they slide instead, like cards in a stack.
+
+   html[data-nav] is set in main.js: "forward" on the way into a vote,
+   "back" on the way out. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    /* Off with the built-in cross-fade, and off with the blending that
+       goes with it, or the two pages show through each other mid-slide. */
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  html[data-nav="forward"]::view-transition-old(root) {
+    animation: 320ms cubic-bezier(0.4, 0, 0.2, 1) both page-out-left;
+  }
+  html[data-nav="forward"]::view-transition-new(root) {
+    animation: 320ms cubic-bezier(0.4, 0, 0.2, 1) both page-in-right;
+  }
+  html[data-nav="back"]::view-transition-old(root) {
+    animation: 320ms cubic-bezier(0.4, 0, 0.2, 1) both page-out-right;
+  }
+  html[data-nav="back"]::view-transition-new(root) {
+    animation: 320ms cubic-bezier(0.4, 0, 0.2, 1) both page-in-left;
+  }
+}
+
+/* The page being left does not travel the full width: it slips a little
+   to the side and dims, so it reads as going behind the new one rather
+   than being shoved off the screen. */
+@keyframes page-out-left {
+  to { transform: translateX(-22%); opacity: 0; }
+}
+@keyframes page-in-right {
+  from { transform: translateX(100%); }
+}
+@keyframes page-out-right {
+  to { transform: translateX(22%); opacity: 0; }
+}
+@keyframes page-in-left {
+  from { transform: translateX(-100%); }
+}
+
 /* ================= Reveal on scroll ================= */
 /* reveal.js adds .reveal up front and .is-visible the moment the element
    scrolls into view; the transition between the two states is the effect.

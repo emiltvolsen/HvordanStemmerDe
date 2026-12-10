@@ -164,7 +164,39 @@ document.querySelector('#search-link').addEventListener('click', () => {
   setTimeout(() => document.querySelector('#vote-search').focus(), 300);
 });
 
-window.addEventListener('hashchange', showCurrentView);
+// ---------- Sliding from one page to the next ----------
+
+// The browser can animate between two states of the page for us: we hand
+// it a function that makes the change, it photographs the page before and
+// after, and cross-fades — or, with the CSS further down, slides — from
+// one photograph to the other. That is the View Transitions API.
+//
+// Not every browser has it yet, and some people ask for less movement, so
+// in those two cases we simply make the change with no animation. The page
+// is right either way; only the way it arrives differs.
+const STILL = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Going deeper into the site (front → a vote) slides left, coming back
+// slides right, the way a stack of cards would. The CSS reads this.
+const DEPTH = { front: 0, about: 1, vote: 1 };
+
+function navigate() {
+  const next = pageFromHash().name;
+  const goingBack = DEPTH[next] < DEPTH[currentPage ?? 'front'];
+  document.documentElement.dataset.nav = goingBack ? 'back' : 'forward';
+
+  if (STILL.matches || !document.startViewTransition) {
+    showCurrentView();
+    return;
+  }
+  // A transition can be refused — the tab is in the background, or another
+  // one is already running. The page has changed regardless, so there is
+  // nothing to handle; this only keeps the refusal out of the console.
+  document.startViewTransition(() => showCurrentView())
+    .finished.catch(() => {});
+}
+
+window.addEventListener('hashchange', navigate);
 
 // ---------- Start ----------
 

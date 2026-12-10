@@ -129,8 +129,8 @@ data in `normalise.js`, otherwise old saved votes keep the old shape.
   tooltip.
 - Every seat has a text label for screen readers, e.g. "Mona Juul, KF: Fravær".
 - Loading, errors and search results are announced through `role="status"` regions.
-- Light and dark mode, and animations (the fade-in on scroll and the hero's parallax) are
-  switched off for people who ask for reduced motion.
+- Light and dark mode, and animations (the fade-in on scroll, the hero's parallax and the
+  slide from one page to the next) are switched off for people who ask for reduced motion.
 
 ## Known limitations
 
