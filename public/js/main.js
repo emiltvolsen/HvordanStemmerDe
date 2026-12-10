@@ -4,6 +4,7 @@
 import { fetchMps, fetchVotes } from './api.js';
 import { el, formatDate, renderMessage } from './dom.js';
 import { showVote } from './voteDetail.js';
+import { showMp } from './mpDetail.js';
 import { parallax, reveal } from './reveal.js';
 import { setupTopBar } from './topbar.js';
 import { renderSkeletons, renderVotes } from './voteList.js';
@@ -28,6 +29,7 @@ const searchStatus = document.querySelector('#search-status');
 const categorySelect = document.querySelector('#category-filter');
 
 const mpsView = document.querySelector('#mps-view');
+const mpView = document.querySelector('#mp-view');
 const mpsListEl = document.querySelector('#mps-list');
 const mpsMessage = document.querySelector('#mps-message');
 const mpsStatus = document.querySelector('#mps-status');
@@ -234,6 +236,8 @@ let currentPage = null;
 function pageFromHash() {
   const match = location.hash.match(/^#vote\/(\d+)$/);
   if (match) return { name: 'vote', id: Number(match[1]) };
+  const mp = location.hash.match(/^#medlem\/(\d+)$/);
+  if (mp) return { name: 'mp', id: Number(mp[1]) };
   if (location.hash === '#medlemmer') return { name: 'mps' };
   if (location.hash === '#om') return { name: 'about' };
   return { name: 'front' };
@@ -243,13 +247,14 @@ function showCurrentView() {
   const page = pageFromHash();
   const moved = page.name !== currentPage;
 
-  // Exactly one of the four is on screen at a time; the hero belongs
+  // Exactly one of the five is on screen at a time; the hero belongs
   // to the front page only.
   hero.hidden = page.name !== 'front';
   intro.hidden = page.name !== 'front';
   listView.hidden = page.name !== 'front';
   detailView.hidden = page.name !== 'vote';
   mpsView.hidden = page.name !== 'mps';
+  mpView.hidden = page.name !== 'mp';
   aboutView.hidden = page.name !== 'about';
   // The footer only holds a link to the about page, so it is in the way there.
   footer.hidden = page.name === 'about';
@@ -259,6 +264,8 @@ function showCurrentView() {
   } else if (page.name === 'mps') {
     document.title = 'Folketingsmedlemmer – Hvordan stemmer de?';
     loadMps();
+  } else if (page.name === 'mp') {
+    showMp(page.id);
   } else if (page.name === 'about') {
     document.title = 'Om siden – Hvordan stemmer de?';
   } else {
@@ -272,6 +279,7 @@ function showCurrentView() {
     window.scrollTo(0, 0);
     if (page.name === 'about') document.querySelector('#about-heading').focus();
     if (page.name === 'mps') document.querySelector('#mps-heading').focus();
+    if (page.name === 'mp') document.querySelector('#mp-heading').focus();
     if (page.name === 'front' && currentPage !== null) {
       document.querySelector('#list-heading').focus();
     }
@@ -304,7 +312,7 @@ const STILL = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // Going deeper into the site (front → a vote) slides left, coming back
 // slides right, the way a stack of cards would. The CSS reads this.
-const DEPTH = { front: 0, about: 1, vote: 1, mps: 1 };
+const DEPTH = { front: 0, about: 1, vote: 1, mps: 1, mp: 2 };
 
 function navigate() {
   const next = pageFromHash().name;

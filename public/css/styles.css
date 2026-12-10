@@ -719,8 +719,30 @@ a { color: var(--link); }
 }
 
 .mp {
+  position: relative; /* the stretched link below is positioned against this */
   padding: 16px 0;
   border-top: 1px solid var(--border);
+}
+.mp:hover { background: var(--surface); }
+
+.mp__name a {
+  color: inherit;
+  text-decoration: none;
+}
+.mp__name a:hover { text-decoration: underline; }
+
+/* The same stretched link as on a story: an invisible layer over the
+   whole row, so clicking anywhere opens the member. */
+.mp__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+.mp__name a:focus-visible { outline: none; }
+.mp__name a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: -2px;
 }
 .mp:last-child { border-bottom: 1px solid var(--border); }
 
@@ -863,6 +885,202 @@ a { color: var(--link); }
 @media (max-width: 480px) {
   .mp__subjects { gap: 2px; }
   .mp__subject { flex-basis: 100%; }
+}
+
+/* ---------- One member's own page ---------- */
+
+.mp-page-section {
+  min-height: 100svh;
+  padding: 32px 0 64px;
+  background: var(--bg);
+}
+
+.mp-page__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.mp-page__initials {
+  width: 56px;
+  height: 56px;
+  font-size: 1.1rem;
+}
+
+.mp-page__name {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+}
+
+.mp-page__party {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+}
+
+.mp-page__summary {
+  margin: 6px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-page__bar { margin: 0 0 10px; height: 9px; }
+.mp-page__counts { margin-bottom: 8px; font-size: 0.92rem; }
+
+.mp-page__section { margin-top: 32px; }
+.mp-page__section > h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+/* The subject breakdown. A table because it is one: rows you read across
+   and columns you compare down. */
+.subject-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.subject-table th,
+.subject-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.subject-table thead th {
+  border-bottom: 2px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.subject-table tbody th { font-weight: 600; }
+
+.subject-table__number {
+  width: 4.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.subject-table td.subject-table__number--for { color: var(--vote-for); font-weight: 600; }
+.subject-table td.subject-table__number--against { color: var(--vote-against); font-weight: 600; }
+
+/* A zero is a fact, not a finding: it should not draw the eye. */
+.subject-table td.is-zero {
+  color: var(--text-muted);
+  font-weight: 400;
+  opacity: 0.55;
+}
+
+.mp-page__filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.mp-page__count {
+  margin: 0 0 9px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-votes {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One vote: what they did on the left, the bill on the right. */
+.mp-vote {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+.mp-vote:last-child { border-bottom: 1px solid var(--border); }
+
+/* The word first, the colour second — never colour on its own. */
+.mp-vote__verdict {
+  flex-shrink: 0;
+  width: 5.6em;
+  padding: 3px 0;
+  border-left: 4px solid var(--vote-absent);
+  padding-left: 9px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.mp-vote--for .mp-vote__verdict { border-left-color: var(--vote-for); color: var(--vote-for); }
+.mp-vote--against .mp-vote__verdict { border-left-color: var(--vote-against); color: var(--vote-against); }
+.mp-vote--neither .mp-vote__verdict { border-left-color: var(--vote-neither); color: var(--vote-neither); }
+.mp-vote--absent .mp-vote__verdict { color: var(--text-muted); }
+
+.mp-vote__main { flex: 1 1 auto; min-width: 0; }
+
+.mp-vote__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 3px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mp-vote__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mp-vote__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.mp-vote__title a:hover { text-decoration: underline; }
+.mp-vote__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.mp-vote__title a:focus-visible { outline: none; }
+.mp-vote__title a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.mp-vote__subjects {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* On a phone the verdict sits above the bill rather than beside it. */
+@media (max-width: 480px) {
+  .mp-vote { flex-direction: column; gap: 6px; }
+  .mp-vote__verdict { width: auto; border-left: 0; padding-left: 0; }
+  .mp-vote--for .mp-vote__verdict,
+  .mp-vote--against .mp-vote__verdict,
+  .mp-vote--neither .mp-vote__verdict { border-left: 0; }
+  .subject-table { font-size: 0.85rem; }
+  .subject-table th, .subject-table td { padding: 6px 4px; }
+  .subject-table__number { width: 3.2em; }
 }
 
 /* ---------- The list's date range line ---------- */

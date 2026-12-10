@@ -32,3 +32,8 @@ export function fetchVote(id) {
 export function fetchMps() {
   return getJson('/api/mps');
 }
+
+// → one member, with every vote they took part in
+export function fetchMp(mpId) {
+  return getJson(`/api/mps/${mpId}`);
+}

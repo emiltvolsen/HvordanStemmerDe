@@ -55,10 +55,11 @@ the data into simple JSON, and remembers it.
 | `GET /api/votes`      | `{ source, votes: [...] }` – the list, newest first, without MPs |
 | `GET /api/votes/:id`  | One vote, including a `votes` array with one row per MP          |
 | `GET /api/mps`        | Every member's record across the whole session (see below)      |
+| `GET /api/mps/:id`    | One member, with every vote they took part in                   |
 
-### The four pages
+### The five pages
 
-One HTML file, four views, picked by the part of the address after `#`
+One HTML file, five views, picked by the part of the address after `#`
 (see `showCurrentView` in `public/js/main.js`):
 
 | Address        | Page                          |
@@ -66,6 +67,7 @@ One HTML file, four views, picked by the part of the address after `#`
 | (nothing)      | the front page and the list   |
 | `#vote/10614`  | one vote                      |
 | `#medlemmer`   | the members and their records |
+| `#medlem/18713`| one member's own page         |
 | `#om`          | about the site                |
 
 Errors are always JSON: `{ "error": "..." }` with status 400, 404, 500 or 502
@@ -98,6 +100,7 @@ public/
     voteSearch.js       search on the list page (the box and the subject menu)
     voteDetail.js       the page for one vote
     mpList.js           the members page: one row per member
+    mpDetail.js         one member's own page
     reveal.js           fade-in-on-scroll + the hero's parallax
     topbar.js           the bar that slides down once you scroll past the front page
     hemicycle.js        seat geometry + SVG + keyboard/mouse handling
@@ -159,6 +162,13 @@ The subject figures always carry their denominator too ("3 af 4"), since voting 
 three of four health bills says something rather different from three of thirty tax
 bills. A bill in two subjects counts under both, so the subject totals add up to more
 than the number of votes — which is why they are only ever shown on their own.
+
+Clicking a member opens their own page (`#medlem/18713`), which slides in from the right
+the same way a bill does. It holds the same record in full, a table of every subject
+they have voted on, and the list of bills themselves. The list opens on the votes they
+actually cast, since that is the question it is there to answer; the menu above it adds
+the ones they were absent from. Each bill links on to its own vote page, so you can go
+from a person to a bill to how everyone else voted on it.
 
 ## What the list shows
 

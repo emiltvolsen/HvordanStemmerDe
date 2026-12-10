@@ -63,9 +63,15 @@ function initials(name) {
   return badge;
 }
 
+// The name is the link, and CSS stretches it over the whole row, so you
+// can click anywhere — but a screen reader hears one clear link text.
 function nameAndParty(mp) {
   const box = el('div', 'mp__who');
-  box.append(el('p', 'mp__name', mp.name));
+  const name = el('p', 'mp__name');
+  const link = el('a', '', mp.name);
+  link.href = `#medlem/${mp.mpId}`;
+  name.append(link);
+  box.append(name);
   const party = el('p', 'mp__party', mp.partyName);
   party.title = mp.party;
   box.append(party);

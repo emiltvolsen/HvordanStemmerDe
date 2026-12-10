@@ -6,7 +6,7 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { listVotes, listVotesInFull, getVote, getDataSource, getSince } from './src/votesService.js';
-import { buildMpStats } from './src/mpStats.js';
+import { buildMpDetail, buildMpStats } from './src/mpStats.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -53,6 +53,25 @@ app.get('/api/mps', async (req, res, next) => {
       votes: votes.length,
       mps: buildMpStats(votes),
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/mps/18713 → one member, with every vote they took part in.
+app.get('/api/mps/:id', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+      return res.status(400).json({ error: 'Medlemmets id skal være et helt tal.' });
+    }
+
+    const mp = buildMpDetail(await listVotesInFull(), id);
+    if (!mp) {
+      return res.status(404).json({ error: `Der findes intet medlem med id ${id}.` });
+    }
+
+    res.json(mp);
   } catch (error) {
     next(error);
   }

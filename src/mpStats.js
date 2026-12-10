@@ -91,3 +91,37 @@ function topSubject(subjects, which) {
 function byAttendance(a, b) {
   return b.attendance - a.attendance || a.name.localeCompare(b.name, 'da');
 }
+
+// One member: the same figures as the list, plus every vote they took
+// part in. Returns null if nobody in the votes has that id.
+//
+// The vote rows are trimmed down to what the page shows. Sending the
+// whole bill would mean sending its résumé and tags 53 times over.
+export function buildMpDetail(votes, mpId) {
+  const person = buildMpStats(votes).find((mp) => mp.mpId === mpId);
+  if (!person) return null;
+
+  const theirs = [];
+  for (const vote of votes) {
+    const row = (vote.votes || []).find((entry) => entry.mpId === mpId);
+    if (!row) continue;
+
+    theirs.push({
+      id: vote.id,
+      date: vote.date,
+      reading: vote.reading,
+      passed: vote.passed,
+      vote: row.vote,
+      counts: vote.counts,
+      bill: {
+        number: vote.bill.number,
+        lead: vote.bill.lead,
+        shortTitle: vote.bill.shortTitle,
+        title: vote.bill.title,
+        categories: vote.bill.categories,
+      },
+    });
+  }
+
+  return { ...person, votes: theirs };
+}
