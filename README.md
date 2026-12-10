@@ -94,6 +94,7 @@ public/
     voteSearch.js       search on the list page
     voteDetail.js       the page for one vote
     reveal.js           fade-in-on-scroll + the hero's parallax
+    topbar.js           the bar that slides down once you scroll past the front page
     hemicycle.js        seat geometry + SVG + keyboard/mouse handling
     tooltip.js          the card shown next to a seat
     partyBar.js         the party table

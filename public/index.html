@@ -11,13 +11,27 @@
 <body>
   <a class="skip-link" href="#afstemninger">Spring til afstemningerne</a>
 
+  <!-- The thin bar that slides down once you have scrolled past the front
+       page, and stays until you are back at the very top. topbar.js
+       shows and hides it. -->
+  <nav class="topbar" id="topbar" aria-label="Topmenu">
+    <div class="shell topbar__inner">
+      <a class="topbar__home" href="#">Hvordan stemmer de?</a>
+      <ul class="topbar__links">
+        <li><a href="#afstemninger">AFSTEMNINGER</a></li>
+        <li><a class="js-search-link" href="#afstemninger">SØG</a></li>
+        <li><a href="#om">OM</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <!-- The front page: a full-screen photo of the chamber with the title on
        top. It is hidden on the other two pages (see main.js). -->
   <header class="hero" id="hero">
     <nav class="hero__nav" aria-label="Genveje">
       <ul class="hero__links">
         <li><a href="#afstemninger">AFSTEMNINGER</a></li>
-        <li><a href="#afstemninger" id="search-link">SØG</a></li>
+        <li><a class="js-search-link" href="#afstemninger">SØG</a></li>
         <li><a href="#om">OM</a></li>
       </ul>
       <a class="hero__cta" href="#afstemninger">SE AFSTEMNINGER</a>
@@ -72,7 +86,7 @@
       <div class="search">
         <label class="search__label" for="vote-search">Søg i afstemninger</label>
         <input id="vote-search" class="search__input" type="search"
-               placeholder="F.eks. L 36, moms eller vedtaget" autocomplete="off">
+               placeholder="Søg efter konkrete lovforslag, emner eller udfald" autocomplete="off">
         <p id="search-status" class="search__status" role="status"></p>
       </div>
 

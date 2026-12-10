@@ -5,6 +5,7 @@ import { fetchVotes } from './api.js';
 import { formatDate, renderMessage } from './dom.js';
 import { showVote } from './voteDetail.js';
 import { parallax, reveal } from './reveal.js';
+import { setupTopBar } from './topbar.js';
 import { renderSkeletons, renderVotes } from './voteList.js';
 import { makeVoteMatcher } from './voteSearch.js';
 
@@ -13,6 +14,7 @@ const detailView = document.querySelector('#detail-view');
 const aboutView = document.querySelector('#about-view');
 const footer = document.querySelector('.site-footer');
 const intro = document.querySelector('#intro');
+const topbar = document.querySelector('#topbar');
 const listEl = document.querySelector('#vote-list');
 const messageEl = document.querySelector('#list-message');
 const statusEl = document.querySelector('#list-status');
@@ -155,14 +157,18 @@ function showCurrentView() {
     }
   }
   currentPage = page.name;
+  updateTopBar();
 }
 
-// The "SØG" link jumps to the list and puts the cursor in the search box.
-document.querySelector('#search-link').addEventListener('click', () => {
-  // A tiny delay lets the browser finish jumping before we take the focus,
-  // otherwise it scrolls back to wherever the box happens to be.
-  setTimeout(() => document.querySelector('#vote-search').focus(), 300);
-});
+// Every "SØG" link — the hero's and the top bar's — jumps to the list
+// and puts the cursor in the search box.
+for (const link of document.querySelectorAll('.js-search-link')) {
+  link.addEventListener('click', () => {
+    // A tiny delay lets the browser finish jumping before we take the
+    // focus, otherwise it scrolls back to wherever the box happens to be.
+    setTimeout(() => document.querySelector('#vote-search').focus(), 300);
+  });
+}
 
 // ---------- Sliding from one page to the next ----------
 
@@ -199,6 +205,8 @@ function navigate() {
 window.addEventListener('hashchange', navigate);
 
 // ---------- Start ----------
+
+const updateTopBar = setupTopBar(topbar, hero);
 
 showCurrentView();
 parallax(hero);
