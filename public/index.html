@@ -85,11 +85,13 @@
     </section>
 
     <!-- View 2: one vote. voteDetail.js fills #detail-content. -->
-    <section id="detail-view" class="shell" hidden>
-      <p class="back-link"><a href="#">← Alle afstemninger</a></p>
-      <p id="detail-status" class="visually-hidden" role="status"></p>
-      <div id="detail-content"></div>
-      <div id="detail-message" class="message" hidden></div>
+    <section id="detail-view" class="detail-section" hidden>
+      <div class="shell">
+        <p class="back-link"><a href="#">← Alle afstemninger</a></p>
+        <p id="detail-status" class="visually-hidden" role="status"></p>
+        <div id="detail-content"></div>
+        <div id="detail-message" class="message" hidden></div>
+      </div>
     </section>
 
     <!-- View 3: the about page, reached from the "OM" link on the front page. -->
@@ -131,6 +133,10 @@
       </p>
       <p class="about__credit">
         Foto bag listen af afstemninger: Christoffer Reggild.
+      </p>
+      <p class="about__credit">
+        Bomærket bag den enkelte afstemning er Folketingets og tilhører
+        Folketinget. Siden er ikke lavet af eller tilknyttet Folketinget.
       </p>
       <p class="about__credit">
         Siden viser ikke portrætter af medlemmerne, fordi ft.dk ikke tillader

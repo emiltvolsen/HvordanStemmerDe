@@ -35,6 +35,10 @@
   /* The page colour with the colour left in but the opacity taken out, so
      a gradient can fade from "nothing" to the page background. */
   --bg-clear: rgb(246 247 249 / 0);
+  /* The veil over the Folketinget banner on a single vote's page. It is a
+     pale graphic, so it takes a lighter veil than a photograph before the
+     text stops reading. */
+  --banner-veil: rgb(246 247 249 / 0.82);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -61,6 +65,7 @@
 
     --photo-veil: rgb(15 19 24 / 0.85);
     --bg-clear: rgb(15 19 24 / 0);
+    --banner-veil: rgb(15 19 24 / 0.84);
   }
 }
 
@@ -879,6 +884,40 @@ html { scroll-behavior: smooth; }
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ---- One vote's page ---- */
+/* The Folketinget banner stands behind the whole page, under a veil in the
+   page's own colour so every line of text keeps its contrast. "fixed"
+   measures the image against the window rather than this very tall
+   section, so the coat of arms stays centred and whole while the page
+   scrolls over it. */
+.detail-section {
+  min-height: 100svh;
+  padding: 28px 0 64px;
+  background-image:
+    linear-gradient(var(--banner-veil), var(--banner-veil)),
+    url("../img/folketinget-banner.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll, fixed;
+}
+
+/* On a phone the banner cannot stand behind the whole page: "cover" on a
+   section several screens tall blows it up until only a scrap of pattern
+   is left, and a fixed background jumps about in Safari. Here it is a
+   band across the top at its own proportions instead, with the page
+   starting below it — so no veil is needed and the coat of arms is sharp.
+   807 ÷ 247 is the picture's shape, so the padding always clears it. */
+@media (max-width: 700px) {
+  .detail-section {
+    padding-top: calc(100vw * 247 / 807 + 22px);
+    background-image: url("../img/folketinget-banner.jpg");
+    background-size: 100% auto;
+    background-position: center top;
+    background-attachment: scroll;
   }
 }
 

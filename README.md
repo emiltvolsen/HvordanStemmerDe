@@ -138,6 +138,11 @@ data in `normalise.js`, otherwise old saved votes keep the old shape.
   Christoffer Reggild and credited on the about page. The site is public, so make sure
   there is permission to use it, not only a credit. It is also only 515px wide, which the
   blur hides; a larger copy would be better.
+- **The Folketinget banner behind a single vote's page**
+  (`public/img/folketinget-banner.jpg`) is the parliament's own emblem, with the national
+  coat of arms in it. The about page says plainly that the site is not Folketinget's, but
+  a public site carrying a state emblem can still be read as official. Worth a second
+  thought, and a different backdrop if there is any doubt.
 - **No MP photos.** ft.dk does not allow its photos to be shown on other websites, so the
   tooltip shows the MP's initials. The photo address is still in the data; `SHOW_PHOTOS`
   in `public/js/tooltip.js` turns the attempt back on.
