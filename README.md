@@ -54,16 +54,18 @@ the data into simple JSON, and remembers it.
 |-----------------------|-----------------------------------------------------------------|
 | `GET /api/votes`      | `{ source, votes: [...] }` – the list, newest first, without MPs |
 | `GET /api/votes/:id`  | One vote, including a `votes` array with one row per MP          |
+| `GET /api/mps`        | Every member's record across the whole session (see below)      |
 
-### The three pages
+### The four pages
 
-One HTML file, three views, picked by the part of the address after `#`
+One HTML file, four views, picked by the part of the address after `#`
 (see `showCurrentView` in `public/js/main.js`):
 
 | Address        | Page                          |
 |----------------|-------------------------------|
 | (nothing)      | the front page and the list   |
 | `#vote/10614`  | one vote                      |
+| `#medlemmer`   | the members and their records |
 | `#om`          | about the site                |
 
 Errors are always JSON: `{ "error": "..." }` with status 400, 404, 500 or 502
@@ -80,6 +82,7 @@ src/
   biografi.js           pulls party + photo out of an MP's "biografi" XML
   normalise.js          API shapes → our simple JSON (also builds the ft.dk link)
   categories.js         Folketinget's subject tags → the dozen subjects we show
+  mpStats.js            counts every member's record across all the votes
   cache.js              memory + JSON-file cache
 scripts/makeFixture.js  generates the fake data (npm run make-fixture)
 fixtures/               the fake data
@@ -94,6 +97,7 @@ public/
     voteList.js         the list of votes
     voteSearch.js       search on the list page (the box and the subject menu)
     voteDetail.js       the page for one vote
+    mpList.js           the members page: one row per member
     reveal.js           fade-in-on-scroll + the hero's parallax
     topbar.js           the bar that slides down once you scroll past the front page
     hemicycle.js        seat geometry + SVG + keyboard/mouse handling
@@ -129,6 +133,32 @@ of exceptions at the bottom of the file ("arbejdsmiljø" is not an environment m
 A bill can belong to several subjects, which is deliberate: a bill about penalties for
 polluters really is both environment and law. Every bill in the current session lands in
 at least one. To change the grouping, edit the fragments; nothing else needs touching.
+
+## The members page
+
+The vote pages answer "who voted what on this bill". `#medlemmer` answers the other
+direction: what one person's voting looks like across the whole session. `src/mpStats.js`
+counts it — how often they turned up, how they split between for, against, neither and
+absent, and which subject they say yes and no to most. The subjects come from the
+grouping above, so changing it changes this page too.
+
+Two things keep the figures honest, and both are deliberate:
+
+**Members are only counted in the votes they appear in.** Someone who took their seat in
+November is not marked absent for October. That is why every row shows "51 af 53" next
+to the percentage: a stand-in who sat for a fortnight has a different denominator, and
+without it their 100 % would sit at the top of the list meaning nothing.
+
+**Absence is not truancy, and the page says so.** Ministers are recorded absent from the
+chamber almost every time, and the parties arrange between them who stays away so the
+balance of the vote is unchanged. The most-absent list is therefore mostly a list of
+ministers. The page carries that warning above the figures, because a reader who misses
+it will misread every number below.
+
+The subject figures always carry their denominator too ("3 af 4"), since voting against
+three of four health bills says something rather different from three of thirty tax
+bills. A bill in two subjects counts under both, so the subject totals add up to more
+than the number of votes — which is why they are only ever shown on their own.
 
 ## What the list shows
 

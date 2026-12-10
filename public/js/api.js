@@ -27,3 +27,8 @@ export function fetchVotes() {
 export function fetchVote(id) {
   return getJson(`/api/votes/${id}`);
 }
+
+// → { source, since, votes: <how many>, mps: [...] }
+export function fetchMps() {
+  return getJson('/api/mps');
+}

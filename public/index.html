@@ -20,6 +20,7 @@
       <ul class="topbar__links">
         <li><a href="#afstemninger">AFSTEMNINGER</a></li>
         <li><a class="js-search-link" href="#afstemninger">SØG</a></li>
+        <li><a href="#medlemmer">MEDLEMMER</a></li>
         <li><a href="#om">OM</a></li>
       </ul>
     </div>
@@ -32,6 +33,7 @@
       <ul class="hero__links">
         <li><a href="#afstemninger">AFSTEMNINGER</a></li>
         <li><a class="js-search-link" href="#afstemninger">SØG</a></li>
+        <li><a href="#medlemmer">MEDLEMMER</a></li>
         <li><a href="#om">OM</a></li>
       </ul>
       <a class="hero__cta" href="#afstemninger">SE AFSTEMNINGER</a>
@@ -118,8 +120,45 @@
       </div>
     </section>
 
-    <!-- View 3: the about page, reached from the "OM" link on the front page. -->
-    <section id="about-view" class="about-section" aria-labelledby="about-heading" hidden>
+  <!-- View 3: the members page, reached from the "MEDLEMMER" link. -->
+  <section id="mps-view" class="mps-section" aria-labelledby="mps-heading" hidden>
+    <div class="shell">
+      <p class="back-link"><a href="#">← Forsiden</a></p>
+      <h2 id="mps-heading" tabindex="-1">Folketingsmedlemmer</h2>
+      <p class="mps__lead" id="mps-lead"></p>
+
+      <p class="mps__caveat">
+        Fravær betyder sjældent, at nogen er blevet væk. Ministre er stort set
+        altid registreret fraværende i salen, og partierne aftaler indbyrdes,
+        hvem der bliver væk, så styrkeforholdet holder. Tallene her viser,
+        hvad der står i protokollen — ikke hvem der passer sit arbejde.
+      </p>
+
+      <div class="mps__controls">
+        <div class="search__field search__field--category">
+          <label class="search__label" for="mps-sort">Sortér efter</label>
+          <select id="mps-sort" class="search__select">
+            <option value="cast">Flest afgivne stemmer</option>
+            <option value="absent">Flest fraværende</option>
+            <option value="name">Navn</option>
+            <option value="party">Parti</option>
+          </select>
+        </div>
+        <div class="search__field">
+          <label class="search__label" for="mps-search">Søg efter medlem eller parti</label>
+          <input id="mps-search" class="search__input" type="search"
+                 placeholder="Søg efter navn eller parti" autocomplete="off">
+        </div>
+      </div>
+
+      <p id="mps-status" class="search__status" role="status"></p>
+      <ol id="mps-list" class="mps-list"></ol>
+      <div id="mps-message" class="message" hidden></div>
+    </div>
+  </section>
+
+  <!-- View 4: the about page, reached from the "OM" link on the front page. -->
+  <section id="about-view" class="about-section" aria-labelledby="about-heading" hidden>
       <div class="shell about">
       <p class="back-link"><a href="#">← Forsiden</a></p>
       <h2 id="about-heading" tabindex="-1">Om siden</h2>

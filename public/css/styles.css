@@ -675,6 +675,196 @@ a { color: var(--link); }
 .results__party { color: var(--text-muted); }
 .results__vote { margin-left: auto; color: var(--text-muted); white-space: nowrap; }
 
+/* ---------- The members page ---------- */
+
+/* The same full-height page as the other two, on the plain background:
+   this one is a table of figures, and a photograph behind it would only
+   make the numbers harder to read. */
+.mps-section {
+  min-height: 100svh;
+  padding: 32px 0 64px;
+  background: var(--bg);
+}
+
+.mps__lead {
+  margin: 0 0 14px;
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+/* The caveat about what absence means. Set apart with a rule down the
+   side, because a reader who skips it will misread every figure below. */
+.mps__caveat {
+  margin: 0 0 22px;
+  padding: 10px 0 10px 14px;
+  max-width: 62ch;
+  border-left: 3px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.mps__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.mps-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mp {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.mp:last-child { border-bottom: 1px solid var(--border); }
+
+.mp__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Initials in place of a portrait — ft.dk does not allow its photos to
+   be shown off its own site. */
+.mp__initials {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--skeleton);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.mp__who { flex: 1 1 auto; min-width: 0; }
+
+.mp__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mp__party {
+  margin: 1px 0 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.mp__attendance {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.mp__share {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mp__of {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One bar per member, in the same four colours as the seats. */
+.mp__bar {
+  display: flex;
+  overflow: hidden;
+  margin: 12px 0 8px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--skeleton);
+}
+.mp__part--for { background: var(--vote-for); }
+.mp__part--against { background: var(--vote-against); }
+.mp__part--neither { background: var(--vote-neither); }
+.mp__part--absent { background: var(--vote-absent); }
+
+/* The same figures in words, so colour is never the only signal. */
+.mp__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+}
+
+.mp__count {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+/* A small square of the colour, so the words and the bar read as one. */
+.mp__count-label::before {
+  content: "";
+  display: inline-block;
+  margin-right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  vertical-align: baseline;
+}
+.mp__count--for .mp__count-label::before { background: var(--vote-for); }
+.mp__count--against .mp__count-label::before { background: var(--vote-against); }
+.mp__count--neither .mp__count-label::before { background: var(--vote-neither); }
+.mp__count--absent .mp__count-label::before { background: var(--vote-absent); }
+
+.mp__count-label { color: var(--text-muted); }
+.mp__count-number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin-top: 10px;
+}
+
+.mp__subject {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.mp__subject-label { color: var(--text-muted); }
+.mp__subject--for .mp__subject-name { color: var(--vote-for); font-weight: 600; }
+.mp__subject--against .mp__subject-name { color: var(--vote-against); font-weight: 600; }
+.mp__subject-none { color: var(--text-muted); font-style: italic; }
+
+.mp__subject-count {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a phone the two figures want the full width each. */
+@media (max-width: 480px) {
+  .mp__subjects { gap: 2px; }
+  .mp__subject { flex-basis: 100%; }
+}
+
 /* ---------- The list's date range line ---------- */
 .list-range {
   margin: -4px 0 0;

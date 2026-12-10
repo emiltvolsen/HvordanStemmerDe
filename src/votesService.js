@@ -3,7 +3,7 @@
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { getRealVote, getSinceDate, listRealVotes } from './realVotes.js';
+import { getRealVote, getSinceDate, listRealVotes, listRealVotesInFull } from './realVotes.js';
 
 const FIXTURE_PATH = path.join(import.meta.dirname, '..', 'fixtures', 'fake-votes.json');
 
@@ -37,6 +37,13 @@ export async function listVotes() {
     summaries = (await loadFixture()).map(({ votes, ...summary }) => summary);
   }
   return [...summaries].sort(newestFirst); // [...copy] so the cached array is left alone
+}
+
+// For the members page: every vote with its MP rows, newest first.
+// Heavy (53 votes × 179 people), so only the statistics use it.
+export async function listVotesInFull() {
+  const full = getDataSource() === 'real' ? await listRealVotesInFull() : await loadFixture();
+  return [...full].sort(newestFirst);
 }
 
 // For the detail page: one full vote, or null if the id does not exist.

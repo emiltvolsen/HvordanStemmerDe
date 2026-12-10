@@ -1,12 +1,13 @@
 // The starting point of the frontend: loads the list and switches between
 // the two views (list and single vote).
 
-import { fetchVotes } from './api.js';
+import { fetchMps, fetchVotes } from './api.js';
 import { el, formatDate, renderMessage } from './dom.js';
 import { showVote } from './voteDetail.js';
 import { parallax, reveal } from './reveal.js';
 import { setupTopBar } from './topbar.js';
 import { renderSkeletons, renderVotes } from './voteList.js';
+import { matchMps, renderMps, sortMps } from './mpList.js';
 import { makeVoteMatcher } from './voteSearch.js';
 
 const listView = document.querySelector('#list-view');
@@ -25,6 +26,14 @@ const rangeEl = document.querySelector('#list-range');
 const searchInput = document.querySelector('#vote-search');
 const searchStatus = document.querySelector('#search-status');
 const categorySelect = document.querySelector('#category-filter');
+
+const mpsView = document.querySelector('#mps-view');
+const mpsListEl = document.querySelector('#mps-list');
+const mpsMessage = document.querySelector('#mps-message');
+const mpsStatus = document.querySelector('#mps-status');
+const mpsLead = document.querySelector('#mps-lead');
+const mpsSort = document.querySelector('#mps-sort');
+const mpsSearch = document.querySelector('#mps-search');
 
 // Every vote the backend sent, kept here so searching does not refetch.
 let allVotes = [];
@@ -161,6 +170,53 @@ function setPlaceholder() {
 NARROW.addEventListener('change', setPlaceholder);
 setPlaceholder();
 
+// ---------- The members page ----------
+
+let allMps = [];
+
+// Fetched the first time the page is opened, then kept. The figures only
+// change when a new vote is held, and the whole page is reloaded by then.
+async function loadMps() {
+  if (allMps.length > 0) return;
+
+  mpsStatus.textContent = 'Henter medlemmer…';
+  try {
+    const data = await fetchMps();
+    allMps = data.mps;
+    mpsLead.textContent = `${allMps.length} medlemmer, talt op på tværs af `
+      + `${data.votes} afstemninger siden folketingsåret åbnede.`;
+    drawMps();
+  } catch (error) {
+    mpsStatus.textContent = '';
+    renderMessage(mpsMessage, 'Medlemmerne kunne ikke hentes', error.message, () => {
+      mpsMessage.hidden = true;
+      loadMps();
+    });
+  }
+}
+
+// The sort menu and the search box both end up here.
+function drawMps() {
+  const matches = sortMps(matchMps(allMps, mpsSearch.value), mpsSort.value);
+
+  mpsStatus.textContent = mpsSearch.value.trim()
+    ? `${matches.length} af ${allMps.length} medlemmer matcher.`
+    : '';
+
+  if (matches.length === 0) {
+    mpsListEl.replaceChildren();
+    renderMessage(mpsMessage, 'Ingen medlemmer matcher søgningen',
+      `Ingen af de ${allMps.length} medlemmer matcher „${mpsSearch.value.trim()}“.`);
+    return;
+  }
+
+  mpsMessage.hidden = true;
+  renderMps(mpsListEl, matches);
+}
+
+mpsSort.addEventListener('change', drawMps);
+mpsSearch.addEventListener('input', drawMps);
+
 // ---------- Switching views ----------
 
 // The part of the address after "#" decides which of the three pages we show:
@@ -178,6 +234,7 @@ let currentPage = null;
 function pageFromHash() {
   const match = location.hash.match(/^#vote\/(\d+)$/);
   if (match) return { name: 'vote', id: Number(match[1]) };
+  if (location.hash === '#medlemmer') return { name: 'mps' };
   if (location.hash === '#om') return { name: 'about' };
   return { name: 'front' };
 }
@@ -186,18 +243,22 @@ function showCurrentView() {
   const page = pageFromHash();
   const moved = page.name !== currentPage;
 
-  // Exactly one of the three is on screen at a time; the hero belongs
+  // Exactly one of the four is on screen at a time; the hero belongs
   // to the front page only.
   hero.hidden = page.name !== 'front';
   intro.hidden = page.name !== 'front';
   listView.hidden = page.name !== 'front';
   detailView.hidden = page.name !== 'vote';
+  mpsView.hidden = page.name !== 'mps';
   aboutView.hidden = page.name !== 'about';
   // The footer only holds a link to the about page, so it is in the way there.
   footer.hidden = page.name === 'about';
 
   if (page.name === 'vote') {
     showVote(page.id);
+  } else if (page.name === 'mps') {
+    document.title = 'Folketingsmedlemmer – Hvordan stemmer de?';
+    loadMps();
   } else if (page.name === 'about') {
     document.title = 'Om siden – Hvordan stemmer de?';
   } else {
@@ -210,6 +271,7 @@ function showCurrentView() {
   if (moved) {
     window.scrollTo(0, 0);
     if (page.name === 'about') document.querySelector('#about-heading').focus();
+    if (page.name === 'mps') document.querySelector('#mps-heading').focus();
     if (page.name === 'front' && currentPage !== null) {
       document.querySelector('#list-heading').focus();
     }
@@ -242,7 +304,7 @@ const STILL = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // Going deeper into the site (front → a vote) slides left, coming back
 // slides right, the way a stack of cards would. The CSS reads this.
-const DEPTH = { front: 0, about: 1, vote: 1 };
+const DEPTH = { front: 0, about: 1, vote: 1, mps: 1 };
 
 function navigate() {
   const next = pageFromHash().name;

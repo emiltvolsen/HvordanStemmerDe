@@ -5,7 +5,8 @@
 import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
-import { listVotes, getVote, getDataSource, getSince } from './src/votesService.js';
+import { listVotes, listVotesInFull, getVote, getDataSource, getSince } from './src/votesService.js';
+import { buildMpStats } from './src/mpStats.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,6 +38,21 @@ app.get('/api/votes/:id', async (req, res, next) => {
     }
 
     res.json(vote);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/mps → how every member has voted across the whole session.
+app.get('/api/mps', async (req, res, next) => {
+  try {
+    const votes = await listVotesInFull();
+    res.json({
+      source: getDataSource(),
+      since: await getSince(),
+      votes: votes.length,
+      mps: buildMpStats(votes),
+    });
   } catch (error) {
     next(error);
   }

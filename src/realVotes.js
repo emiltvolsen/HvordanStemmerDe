@@ -74,6 +74,19 @@ async function buildVote(raw) {
   return normaliseVote(raw, ballots, directory, lookups, caseActors, caseSubjects);
 }
 
+// Every vote since the session opened, complete with the MP rows.
+//
+// The same votes the list is built from — each one is already on disk, so
+// this costs nothing beyond reading the files.
+export async function listRealVotesInFull() {
+  const since = await getSinceDate();
+  const full = [];
+  for (const raw of await fetchVotesSince(since)) {
+    full.push(await cached(`vote-${raw.id}-v${SHAPE}`, FOREVER, () => buildVote(raw)));
+  }
+  return full;
+}
+
 // Every vote since the session opened, as summaries (no "votes" array).
 export async function listRealVotes() {
   const since = await getSinceDate();
