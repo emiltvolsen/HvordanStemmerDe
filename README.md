@@ -124,6 +124,17 @@ Folketingets Åbne Data, because they are not attached to a case.
 To start fresh, delete the `data/` folder. Do this too if you change the shape of the
 data in `normalise.js`, otherwise old saved votes keep the old shape.
 
+## Type
+
+Headings are set in Georgia, everything else in the system's own sans-serif
+(`--font-serif` and `--font-sans` at the top of `public/css/styles.css`). Both are
+already on the reader's machine, so there are no font files to download and no
+flash of unstyled text.
+
+The Financial Times' own faces, Financier Display and Metric, are licensed to the FT
+and cannot be used here. Georgia is the closest thing that needs no licence: it was
+drawn for screens, and its large x-height holds up at small sizes.
+
 ## Accessibility
 
 - A vote is never shown by colour alone: seats also carry a mark (check, cross, dash,

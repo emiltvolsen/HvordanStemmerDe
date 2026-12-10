@@ -103,6 +103,20 @@ function applySearch() {
 
 searchInput.addEventListener('input', applySearch);
 
+// The long placeholder is cut off mid-word on a phone, so there it says
+// the same thing in fewer words. matchMedia is the CSS media query asked
+// from JavaScript, and it tells us when the answer changes.
+const NARROW = window.matchMedia('(max-width: 560px)');
+
+function setPlaceholder() {
+  searchInput.placeholder = NARROW.matches
+    ? 'Søg i lovforslag og emner'
+    : 'Søg efter konkrete lovforslag, emner eller udfald';
+}
+
+NARROW.addEventListener('change', setPlaceholder);
+setPlaceholder();
+
 // ---------- Switching views ----------
 
 // The part of the address after "#" decides which of the three pages we show:

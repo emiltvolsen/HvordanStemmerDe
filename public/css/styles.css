@@ -22,6 +22,15 @@
   --rejected-text: #8c1820;
   --skeleton: #e3e6ea;
 
+  /* Two typefaces, the way a newspaper sets a page: an antikva for the
+     headlines and a grotesk for everything else. Both are already on
+     the reader's machine, so there is nothing to download and nothing
+     to wait for. Georgia was drawn for screens, which is exactly what
+     this is.
+     The names after the first are fallbacks, tried in order. */
+  --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
   /* The beige band between the two photos, and the text on it. It is the
      same colour in light and dark mode, like the hero: a band with its own
      colour scheme rather than part of the page's. */
@@ -77,9 +86,14 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
 }
+
+/* Every heading is set in the antikva. Labels, buttons, the kickers and
+   the numbers stay in the grotesk — small text reads better in it, and
+   the contrast between the two is what makes a page look edited. */
+h1, h2, h3, h4 { font-family: var(--font-serif); }
 
 a { color: var(--link); }
 
@@ -200,10 +214,10 @@ a { color: var(--link); }
 .story__title {
   margin: 0 0 6px;
   /* Headline size: grows a little on a wide screen, as a news site's does. */
-  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-size: clamp(1.1rem, 2.1vw, 1.42rem);
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  line-height: 1.28;
+  letter-spacing: -0.005em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -581,8 +595,9 @@ a { color: var(--link); }
 
 .search__input {
   width: 100%;
-  max-width: 360px;
-  padding: 8px 10px;
+  /* Wide enough that the placeholder is not cut off mid-word. */
+  max-width: 460px;
+  padding: 9px 12px;
   border: 1px solid var(--text-muted);
   border-radius: 6px;
   background: var(--surface);
@@ -708,11 +723,12 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 
-/* An invisible marker the nav links jump to, placed a little above the
-   list so the heading does not end up glued to the top of the window. */
+/* An invisible marker the nav links jump to. The margin keeps the list's
+   heading clear of the bar that is fixed across the top of the window,
+   which would otherwise land on top of it. */
 .anchor {
   display: block;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 72px;
 }
 
 .hero {
@@ -796,10 +812,10 @@ html { scroll-behavior: smooth; }
   margin: 0;
   /* clamp(smallest, grows with the window, largest): one line of CSS
      instead of a breakpoint for every screen size. */
-  font-size: clamp(2.6rem, 11.5vw, 9.5rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.4rem, 10.5vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -856,9 +872,9 @@ html { scroll-behavior: smooth; }
 }
 .intro__heading {
   margin: 0 0 14px;
-  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.55rem, 4.2vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--beige-text);
 }
 .intro__text {
