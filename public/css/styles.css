@@ -956,7 +956,59 @@ a { color: var(--link); }
   font-weight: 600;
 }
 
-.subject-table tbody th { font-weight: 600; }
+.subject-table tbody th { font-weight: 600; padding: 0; }
+
+/* The subject is a button that filters the list below. It is styled as
+   plain text until you point at it, so the table still reads as a table
+   rather than as a row of controls. */
+.subject-table__pick {
+  display: block;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.subject-table__pick:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+.subject-table__pick:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* The chosen row. The arrow repeats what the colour says, so the filter
+   is still visible without it. */
+.subject-table tr.is-chosen { background: var(--surface); }
+/* A bar down the left edge of the chosen row, drawn on the first cell so
+   it does not disturb the table's own grid. */
+.subject-table tr.is-chosen th { box-shadow: inset 3px 0 0 var(--link); }
+.subject-table tr.is-chosen th,
+.subject-table tr.is-chosen td { border-bottom-color: var(--text-muted); }
+.subject-table tr.is-chosen .subject-table__pick { color: var(--link); }
+.subject-table tr.is-chosen .subject-table__pick::before {
+  content: "▸ ";
+  font-weight: 700;
+}
+
+/* The reminder of which subject is on, and the way to turn it off. */
+.chip {
+  margin: 0 0 7px;
+  padding: 5px 11px;
+  border: 1px solid var(--link);
+  border-radius: 999px;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.chip:hover { background: var(--surface); }
 
 .subject-table__number {
   width: 4.5em;

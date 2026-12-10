@@ -170,6 +170,12 @@ actually cast, since that is the question it is there to answer; the menu above 
 the ones they were absent from. Each bill links on to its own vote page, so you can go
 from a person to a bill to how everyone else voted on it.
 
+The subjects in that table are buttons: press one and the list below narrows to the
+bills in it ("Afstemninger om Arbejdsmarked"). Press it again, or the chip beside the
+menu, to clear it. The two filters stack, so you can ask for the climate bills this
+person was absent from. A bill in two subjects shows under both, which is why a
+filtered row can still list other subjects under its headline.
+
 ## What the list shows
 
 Every vote held since the current parliamentary session opened (6 October 2026 for the

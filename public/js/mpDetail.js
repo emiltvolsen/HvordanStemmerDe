@@ -17,10 +17,22 @@ let current = null;
 // page opens on; "all" adds the ones they were absent from.
 let showing = 'cast';
 
+// The subject chosen in the table, or null for all of them.
+let subject = null;
+
+// What to put the keyboard back on after a redraw, since drawing throws
+// the old elements away and the focus with them.
+let refocus = null;
+
 export async function showMp(mpId) {
   message.hidden = true;
   content.replaceChildren();
   status.textContent = 'Henter medlem…';
+
+  // A different person starts with a clean slate.
+  showing = 'cast';
+  subject = null;
+  refocus = null;
 
   try {
     current = await fetchMp(mpId);
@@ -38,9 +50,7 @@ function draw() {
   const mp = current;
   document.title = `${mp.name} – Hvordan stemmer de?`;
 
-  const rows = showing === 'all'
-    ? mp.votes
-    : mp.votes.filter((vote) => vote.vote !== 'absent');
+  const rows = chosen(mp);
 
   content.replaceChildren(
     header(mp),
@@ -50,6 +60,45 @@ function draw() {
     voteFilter(mp, rows.length),
     voteList(rows),
   );
+
+  // The old element is gone, so find the new one in its place.
+  if (refocus) {
+    content.querySelector(refocus)?.focus({ preventScroll: true });
+    refocus = null;
+  }
+}
+
+// The two filters together: the menu decides whether absences count, the
+// table decides which subject. Either can be off.
+function chosen(mp) {
+  return mp.votes.filter((vote) =>
+    (showing === 'all' || vote.vote !== 'absent')
+    && (!subject || (vote.bill.categories || []).includes(subject)));
+}
+
+// Clicking the same subject twice turns the filter off again, which is
+// what a pressed button should do.
+function chooseSubject(name) {
+  subject = subject === name ? null : name;
+  refocus = `[data-subject="${cssEscape(name)}"]`;
+  draw();
+
+  // On a phone the table fills the screen, so the list it filters would
+  // be left out of sight. Bring it up — gently, unless movement is off.
+  const heading = content.querySelector('#mp-votes-heading');
+  heading?.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth',
+    block: 'start',
+  });
+}
+
+// Subject names hold spaces and commas, so they need escaping before
+// they go into a selector. CSS.escape does it; older browsers get a
+// workable fallback.
+function cssEscape(value) {
+  return window.CSS?.escape ? CSS.escape(value) : value.replaceAll('"', '\\"');
 }
 
 function header(mp) {
@@ -112,8 +161,9 @@ function subjectTable(mp) {
   }
 
   box.append(el('p', 'note',
-    'Et lovforslag kan høre til flere emner, så tallene her lægger sammen til '
-    + 'mere end det samlede antal afstemninger.'));
+    'Tryk på et emne for kun at se lovforslagene derfra. Et lovforslag kan høre '
+    + 'til flere emner, så tallene her lægger sammen til mere end det samlede '
+    + 'antal afstemninger.'));
 
   const table = el('table', 'subject-table');
   const head = el('tr');
@@ -130,9 +180,19 @@ function subjectTable(mp) {
   const body = el('tbody');
   for (const name of names) {
     const counts = mp.subjects[name];
-    const row = el('tr');
-    const label = el('th', '', name);
+    const row = el('tr', subject === name ? 'is-chosen' : '');
+
+    // The subject is a button, not a link: it changes what is on this
+    // page rather than taking you to another one. aria-pressed tells a
+    // screen reader whether the filter is on.
+    const label = el('th');
     label.scope = 'row';
+    const button = el('button', 'subject-table__pick', name);
+    button.type = 'button';
+    button.dataset.subject = name;
+    button.setAttribute('aria-pressed', String(subject === name));
+    button.addEventListener('click', () => chooseSubject(name));
+    label.append(button);
     row.append(label);
     for (const { key } of VOTE_TYPES) {
       const cell = el('td', `subject-table__number subject-table__number--${key}`,
@@ -177,15 +237,31 @@ function voteFilter(mp, shown) {
   field.append(select);
   box.append(field);
   box.append(el('p', 'mp-page__count', `${shown} afstemninger`));
+
+  if (subject) {
+    const chip = el('button', 'chip', `${subject} ✕`);
+    chip.type = 'button';
+    chip.title = `Fjern emnefiltret (${subject})`;
+    chip.addEventListener('click', () => {
+      subject = null;
+      draw();
+    });
+    box.append(chip);
+  }
+
   return box;
 }
 
 function voteList(rows) {
   const box = el('section', 'mp-page__section');
-  box.append(el('h3', '', 'Afstemninger'));
+  const heading = el('h3', '', subject ? `Afstemninger om ${subject}` : 'Afstemninger');
+  heading.id = 'mp-votes-heading';
+  box.append(heading);
 
   if (rows.length === 0) {
-    box.append(el('p', 'note', 'Ingen afstemninger at vise.'));
+    box.append(el('p', 'note', subject
+      ? `Ingen afstemninger om ${subject} at vise her. Prøv at vælge »Alle afstemninger« ovenfor.`
+      : 'Ingen afstemninger at vise.'));
     return box;
   }
 
