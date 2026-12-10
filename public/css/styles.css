@@ -29,9 +29,10 @@
   --beige-text: #2a2419;
   --beige-muted: #5c5243;
   --beige-link: #0a4ba0;
-  /* How strongly the close-up photo behind the list is dimmed, so the
-     cards on top of it stay readable. */
-  --photo-veil: rgb(246 247 249 / 0.88);
+  /* How strongly the close-up photo behind the list is dimmed. The
+     stories have no box of their own, so their text sits straight on the
+     photo and the veil has to carry the whole contrast. */
+  --photo-veil: rgb(246 247 249 / 0.92);
   /* The page colour with the colour left in but the opacity taken out, so
      a gradient can fade from "nothing" to the page background. */
   --bg-clear: rgb(246 247 249 / 0);
@@ -63,7 +64,7 @@
     --rejected-text: #ffaba8;
     --skeleton: #2a313b;
 
-    --photo-veil: rgb(15 19 24 / 0.85);
+    --photo-veil: rgb(15 19 24 / 0.90);
     --bg-clear: rgb(15 19 24 / 0);
     --banner-veil: rgb(15 19 24 / 0.84);
   }
@@ -166,67 +167,76 @@ a { color: var(--link); }
 
 /* ---------- Vote list ---------- */
 .vote-list {
-  display: grid;
-  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.vote-card {
+/* ---- One story in the stream ----
+   No box: a rule between one story and the next, and generous space,
+   the way a news site lists its latest items. */
+.story {
   position: relative; /* the stretched link below is positioned against this */
-  padding: 14px 16px 16px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
+  padding: 22px 0 20px;
+  border-top: 1px solid var(--border);
 }
-.vote-card:hover { border-color: var(--text-muted); }
+.story:first-child { border-top: 0; padding-top: 6px; }
 
-.vote-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.vote-card__facts {
+/* The small line of facts above the headline. */
+.story__kicker {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 14px;
-  margin: 0;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 8px;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.vote-card__bill { color: var(--text); }
+.story__bill { color: var(--text); }
 
-.vote-card__title {
-  margin: 6px 0 2px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.35;
+.story__title {
+  margin: 0 0 6px;
+  /* Headline size: grows a little on a wide screen, as a news site's does. */
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.vote-card__title a { color: inherit; text-decoration: none; }
-.vote-card__title a:hover { text-decoration: underline; }
+.story__title a { color: inherit; text-decoration: none; }
+.story__title a:hover { text-decoration: underline; }
 
-/* The "stretched link": an invisible layer on top of the whole card that
-   belongs to the title link, so clicking anywhere on the card opens it. */
-.vote-card__title a::after {
+/* The "stretched link": an invisible layer over the whole story that
+   belongs to the headline link, so clicking anywhere opens the vote. */
+.story__title a::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  border-radius: 6px;
 }
-.vote-card__title a:focus-visible { outline: none; }
-.vote-card__title a:focus-visible::after {
+.story__title a:focus-visible { outline: none; }
+.story__title a:focus-visible::after {
   outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 
-.vote-card__meta {
-  margin: 0;
+/* One or two lines of summary, cut off with an ellipsis after that.
+   line-clamp counts lines, which no other CSS property can do. */
+.story__dek {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0 0 10px;
+  max-width: 62ch;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
 .badge {

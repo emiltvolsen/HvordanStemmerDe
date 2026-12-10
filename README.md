@@ -5,7 +5,9 @@ A small web app that shows how each of the 179 members of the Danish Parliament
 
 - A front page that scrolls in three layers: the chamber from above, a beige band
   introducing the project, and then the list over a close-up of the chamber.
-- A list of every vote in the current parliamentary session, searchable by bill number or words in the title.
+- Every vote in the current parliamentary session as a stream of stories — date and
+  result as a kicker, the bill's short title as the headline, its résumé underneath —
+  searchable by bill number or words in the title.
 - A page per vote with a "hemicycle" (half circle of seats) coloured and marked by vote.
 - A party breakdown table, bill details with a link to ft.dk, and search by MP name or party.
 

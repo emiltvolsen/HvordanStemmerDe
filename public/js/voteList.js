@@ -7,7 +7,7 @@ import { el, formatDate, VOTE_TYPES } from './dom.js';
 export function renderSkeletons(listEl, count = 6) {
   const items = [];
   for (let i = 0; i < count; i++) {
-    const item = el('li', 'vote-card skeleton');
+    const item = el('li', 'story skeleton');
     item.setAttribute('aria-hidden', 'true'); // screen readers get the status text instead
     item.append(
       el('div', 'skeleton__line skeleton__line--short'),
@@ -23,35 +23,49 @@ export function renderVotes(listEl, votes) {
   listEl.replaceChildren(...votes.map(voteCard));
 }
 
-// One <li> card for one vote.
+// One story in the stream.
+//
+// Laid out the way a news site lists its latest items: a small line of
+// facts on top (the "kicker"), then the headline, then one or two lines
+// of summary, then the numbers. No box around it — a thin rule between
+// one story and the next is enough, and it keeps the page quieter.
 function voteCard(vote) {
-  const card = el('li', 'vote-card');
+  const card = el('li', 'story');
 
-  // Top row: "L 36 B · 3. behandling · 12. november 2026" and the result badge.
-  const top = el('div', 'vote-card__top');
-  const facts = el('p', 'vote-card__facts');
+  // Kicker: "3. december 2026 · ✓ Vedtaget · L 49 · 3. behandling"
+  const kicker = el('p', 'story__kicker');
   const date = el('time', '', formatDate(vote.date));
   if (vote.date) date.dateTime = vote.date;
-  facts.append(
-    el('strong', 'vote-card__bill', vote.bill.number || 'Uden nummer'),
-    el('span', '', vote.reading),
+  kicker.append(
     date,
+    resultBadge(vote.passed),
+    el('strong', 'story__bill', vote.bill.number || 'Uden nummer'),
+    el('span', '', vote.reading),
   );
-  top.append(facts, resultBadge(vote.passed));
 
-  // The title is the link. CSS stretches it over the whole card, so the
-  // entire card is clickable but screen readers hear one clear link text.
-  const title = el('h3', 'vote-card__title');
+  // The headline is the link. CSS stretches it over the whole story, so
+  // you can click anywhere, but screen readers hear one clear link text.
+  const title = el('h3', 'story__title');
   const link = el('a', '', vote.bill.shortTitle || vote.bill.title || 'Uden titel');
   link.href = `#vote/${vote.id}`;
   title.append(link);
 
-  const meta = el('p', 'vote-card__meta',
-    [`Afstemning nr. ${vote.number}`, vote.type, vote.bill.session && `Samling ${vote.bill.session}`]
-      .filter(Boolean).join(' · '));
+  card.append(kicker, title);
 
-  card.append(top, title, meta, countsList(vote.counts), countsBar(vote.counts));
+  const summary = dek(vote.bill);
+  if (summary) card.append(el('p', 'story__dek', summary));
+
+  card.append(countsList(vote.counts), countsBar(vote.counts));
   return card;
+}
+
+// The line under the headline. The résumé is written to be read on its
+// own, so it comes first; the full title is the fallback, and only when
+// it says something the headline did not.
+function dek(bill) {
+  if (bill.resume) return bill.resume;
+  if (bill.title && bill.title !== bill.shortTitle) return bill.title;
+  return '';
 }
 
 // "✓ Vedtaget" or "✗ Forkastet": a symbol and a word, so the result
