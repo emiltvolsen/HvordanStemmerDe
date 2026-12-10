@@ -214,6 +214,11 @@ a { color: var(--link); }
 .story__title {
   margin: 0 0 6px;
   /* Headline size: grows a little on a wide screen, as a news site's does. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
   font-size: clamp(1.1rem, 2.1vw, 1.42rem);
   font-weight: 700;
   line-height: 1.28;
@@ -238,9 +243,11 @@ a { color: var(--link); }
   outline-offset: 4px;
 }
 
-/* One or two lines of summary, cut off with an ellipsis after that.
-   line-clamp counts lines, which no other CSS property can do. */
-.story__dek {
+/* The official title, under the headline the résumé gave us. Small and
+   quiet: it is there for anyone who wants the formal wording, not for
+   the person skimming the page. Cut off after two lines — line-clamp
+   counts lines, which no other CSS property can do. */
+.story__official {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -593,16 +600,41 @@ a { color: var(--link); }
   font-weight: 600;
 }
 
-.search__input {
+/* The box and the subject menu side by side, stacking on a phone. */
+.search__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+.search__field { flex: 1 1 260px; }
+.search__field--category { flex: 0 1 230px; }
+
+.search__input,
+.search__select {
   width: 100%;
-  /* Wide enough that the placeholder is not cut off mid-word. */
-  max-width: 460px;
   padding: 9px 12px;
   border: 1px solid var(--text-muted);
   border-radius: 6px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
+}
+
+/* A plain <select> is the right tool here: the browser gives us the
+   keyboard handling, the screen-reader support and, on a phone, the
+   native picker — all of which a hand-built menu would have to redo.
+   Only the arrow is ours, since browsers draw very different ones. */
+.search__select {
+  appearance: none;
+  padding-right: 32px;
+  /* A chevron drawn in the background, in the text colour. */
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 16px center, right 11px center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
 }
 
 .search__status {

@@ -3,6 +3,7 @@
 // functions easy to read and easy to test.
 
 import { parseBiografi } from './biografi.js';
+import { categoriesFor } from './categories.js';
 
 // The API's Danish labels → the four short keys we use everywhere.
 const BALLOT_KEYS = {
@@ -63,6 +64,33 @@ export function billUrl(number, sessionCode) {
   return `https://www.ft.dk/samling/${sessionCode}/${folder}/${number.replaceAll(' ', '')}/index.htm`;
 }
 
+// The opening sentence of the résumé.
+//
+// Folketinget's information service writes a résumé for almost every bill
+// in plain Danish, and its first sentence is nearly always a straight
+// "what is this about": "Formålet med forslaget er at styrke beredskabet i
+// drikkevands- og spildevandssektoren." That makes a far better headline
+// than the official title, and it is still Folketinget's own words.
+//
+// A sentence ends at . ! or ? followed by a space and a capital letter.
+// The capital letter is what keeps "bl.a. at" and "nr. 5" in one piece.
+const SENTENCE_END = /(?<=[.!?])\s+(?=[A-ZÆØÅ])/;
+
+// An opening shorter than this is almost certainly an abbreviation we cut
+// in the wrong place ("Lov om ændring af lov om x m.v."), so we keep the
+// sentence after it as well.
+const TOO_SHORT = 40;
+
+export function firstSentence(text) {
+  const clean = (text || '').trim();
+  if (!clean) return '';
+
+  const parts = clean.split(SENTENCE_END);
+  let lead = parts[0];
+  if (lead.length < TOO_SHORT && parts[1]) lead = `${lead} ${parts[1]}`;
+  return lead.trim();
+}
+
 // Roles a person can have on a case (from /api/SagAktørRolle).
 const ROLE_MINISTER_TITLE = 14; // "Minister": the office, e.g. "justitsministeren"
 const ROLE_PRIVATE_PROPOSER = 16; // "Forslagsstiller (priv.)": MPs
@@ -104,12 +132,19 @@ export function normaliseProposedBy(actors, mpDirectory) {
 //   ballots     – its "Stemme" rows
 //   mpDirectory – { [aktørid]: MP } (see realVotes.js)
 //   lookups     – { ballot, voteType } from the two functions above
-export function normaliseVote(raw, ballots, mpDirectory, lookups, caseActors = []) {
+//   caseActors  – rows from /api/SagAktør (who proposed it)
+//   caseSubjects – rows from /api/EmneordSag (Folketinget's subject tags)
+export function normaliseVote(raw, ballots, mpDirectory, lookups, caseActors = [], caseSubjects = []) {
   // "?." means "if the thing on the left is missing, give undefined instead
   // of crashing". Some votes might not have a bill attached.
   const step = raw.Sagstrin;
   const bill = step?.Sag;
   const session = bill?.Periode;
+
+  // "EmneordSag" rows each wrap one tag; we only want the words.
+  const subjects = caseSubjects
+    .map((row) => row.Emneord?.emneord)
+    .filter(Boolean);
 
   const votes = ballots.map((ballot) => ({
     ...(mpDirectory[ballot.aktørid] || unknownMp(ballot.aktørid)),
@@ -128,6 +163,11 @@ export function normaliseVote(raw, ballots, mpDirectory, lookups, caseActors = [
       shortTitle: (bill?.titelkort || '').trim(),
       title: (bill?.titel || '').trim(),
       resume: (bill?.resume || '').trim(),
+      // The headline the frontend shows, in Folketinget's own words.
+      lead: firstSentence(bill?.resume),
+      // Folketinget's own subject tags, and our grouping of them.
+      subjects,
+      categories: categoriesFor(subjects),
       session: session?.titel || '',
       sessionCode: session?.kode || '', // e.g. "20261"
       proposedBy: normaliseProposedBy(caseActors, mpDirectory),

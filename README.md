@@ -79,6 +79,7 @@ src/
   ftApi.js              the only file that talks to oda.ft.dk
   biografi.js           pulls party + photo out of an MP's "biografi" XML
   normalise.js          API shapes → our simple JSON (also builds the ft.dk link)
+  categories.js         Folketinget's subject tags → the dozen subjects we show
   cache.js              memory + JSON-file cache
 scripts/makeFixture.js  generates the fake data (npm run make-fixture)
 fixtures/               the fake data
@@ -91,7 +92,7 @@ public/
     api.js              fetch from our own server
     dom.js              small shared helpers
     voteList.js         the list of votes
-    voteSearch.js       search on the list page
+    voteSearch.js       search on the list page (the box and the subject menu)
     voteDetail.js       the page for one vote
     reveal.js           fade-in-on-scroll + the hero's parallax
     topbar.js           the bar that slides down once you scroll past the front page
@@ -101,6 +102,33 @@ public/
     mpSearch.js         search by MP or party
     parties.js          the left-to-right order of the parties
 ```
+
+## Headlines and subjects
+
+Two things make the list readable, and neither of them rewrites anything: every word on
+the page is Folketinget's own.
+
+**The headline is the résumé's first sentence.** Folketinget's information service writes
+a plain-Danish résumé for almost every bill, and its opening sentence says what the bill
+is for — "Lovforslaget har til formål at nedlægge Produktregisteret…". The official short
+title says the same thing in the language of the law — "Om nedlæggelse af
+Produktregisteret." The first is the one you can actually use, so it leads, and the
+official title sits underneath in small grey type. 49 of the 53 votes in the current
+session have a résumé; the four without fall back to the official title, as before.
+The split into sentences lives in `firstSentence` in `src/normalise.js`.
+
+**The subject menu groups Folketinget's own tags.** Every case in the API carries one or
+more "Sagsområde" keywords — `Emneord` rows of `typeid` 1. There are 980 of them, far too
+many for a menu, so `src/categories.js` groups them into twelve subjects. It is a lookup
+table and nothing cleverer: each subject owns a list of word fragments, and a tag belongs
+to the subject if it contains one. Danish glues words together, which is why fragments
+work so well — "skat" finds "personskatter", "virksomhedsskat" and "beskatning af
+aktier" in one go. Now and then it glues two unrelated things, so there is a short list
+of exceptions at the bottom of the file ("arbejdsmiljø" is not an environment matter).
+
+A bill can belong to several subjects, which is deliberate: a bill about penalties for
+polluters really is both environment and law. Every bill in the current session lands in
+at least one. To change the grouping, edit the fragments; nothing else needs touching.
 
 ## What the list shows
 
@@ -121,8 +149,10 @@ Folketingets Åbne Data, because they are not attached to a case.
 - **MPs** are kept in `data/mps.json`, so each person is only looked up once.
 - If the API is down, the last saved copy is served instead.
 
-To start fresh, delete the `data/` folder. Do this too if you change the shape of the
-data in `normalise.js`, otherwise old saved votes keep the old shape.
+To start fresh, delete the `data/` folder. If you change the shape of the data in
+`normalise.js`, bump `SHAPE` in `src/realVotes.js` instead: it is part of every cache
+key, so old files are ignored rather than served with fields the frontend no longer
+expects.
 
 ## Type
 

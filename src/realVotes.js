@@ -2,7 +2,7 @@
 // cache (remember). votesService.js calls the two exported functions.
 
 import { cached, readCache, writeCache } from './cache.js';
-import { fetchBallots, fetchBallotTypes, fetchCaseActors, fetchCurrentSession, fetchMps, fetchVote, fetchVotesSince, fetchVoteTypes } from './ftApi.js';
+import { fetchBallots, fetchBallotTypes, fetchCaseActors, fetchCaseSubjects, fetchCurrentSession, fetchMps, fetchVote, fetchVotesSince, fetchVoteTypes } from './ftApi.js';
 import { makeBallotLookup, makeVoteTypeLookup, normaliseMp, normaliseVote } from './normalise.js';
 
 const MINUTE = 60 * 1000;
@@ -10,6 +10,11 @@ const LIST_MAX_AGE = 30 * MINUTE;        // look for new votes at most every 30 
 const LOOKUPS_MAX_AGE = 24 * 60 * MINUTE; // the type tables almost never change
 const SESSION_MAX_AGE = 24 * 60 * MINUTE; // which session we are in changes once a year
 const FOREVER = Infinity;                 // a finished vote does not change
+
+// Bumped whenever the shape of a stored vote changes. It is part of every
+// cache key, so old files are simply ignored instead of being served with
+// fields the frontend no longer expects. Saves having to delete data/.
+const SHAPE = 2;
 
 // Used only if the API cannot tell us when the current session started.
 const FALLBACK_SINCE = '2026-10-06';
@@ -60,12 +65,13 @@ async function buildVote(raw) {
   const ballots = await fetchBallots(raw.id);
   const directory = await getMpDirectory(ballots.map((ballot) => ballot.aktørid));
 
-  // Who proposed the bill. Not every vote has a case attached, so ask only
-  // when there is one.
+  // Who proposed the bill, and what it is about. Both hang off the case,
+  // and not every vote has one.
   const caseId = raw.Sagstrin?.Sag?.id;
   const caseActors = caseId ? await fetchCaseActors(caseId) : [];
+  const caseSubjects = caseId ? await fetchCaseSubjects(caseId) : [];
 
-  return normaliseVote(raw, ballots, directory, lookups, caseActors);
+  return normaliseVote(raw, ballots, directory, lookups, caseActors, caseSubjects);
 }
 
 // Every vote since the session opened, as summaries (no "votes" array).
@@ -74,12 +80,12 @@ export async function listRealVotes() {
 
   // The date is part of the cache key, so changing SINCE_DATE does not
   // serve you yesterday's list for a different starting point.
-  return cached(`votes-list-${since}`, LIST_MAX_AGE, async () => {
+  return cached(`votes-list-v${SHAPE}-${since}`, LIST_MAX_AGE, async () => {
     const summaries = [];
     // One vote at a time, to be polite to the API. Votes we already have
     // on disk cost nothing, so only brand-new votes cause requests.
     for (const raw of await fetchVotesSince(since)) {
-      const full = await cached(`vote-${raw.id}`, FOREVER, () => buildVote(raw));
+      const full = await cached(`vote-${raw.id}-v${SHAPE}`, FOREVER, () => buildVote(raw));
       const { votes, ...summary } = full;
       summaries.push(summary);
     }
@@ -89,7 +95,7 @@ export async function listRealVotes() {
 
 // One complete vote, or null if the API has no vote with that id.
 export function getRealVote(id) {
-  return cached(`vote-${id}`, FOREVER, async () => {
+  return cached(`vote-${id}-v${SHAPE}`, FOREVER, async () => {
     const raw = await fetchVote(id);
     return raw ? buildVote(raw) : null;
   });

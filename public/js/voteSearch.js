@@ -22,6 +22,10 @@ function haystack(vote) {
     vote.bill.proposedBy?.title,
     ...(vote.bill.proposedBy?.people || []).map((person) => `${person.name} ${person.party || ''}`),
     vote.passed ? 'vedtaget' : 'forkastet',
+    // our categories and Folketinget's own tags behind them, so "sundhed"
+    // or "dopingnævn" both find something
+    ...(vote.bill.categories || []),
+    ...(vote.bill.subjects || []),
     `nr. ${vote.number}`,
   ].filter(Boolean).join(' · '));
 }

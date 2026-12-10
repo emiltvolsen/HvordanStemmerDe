@@ -46,24 +46,38 @@ function voteCard(vote) {
   // The headline is the link. CSS stretches it over the whole story, so
   // you can click anywhere, but screen readers hear one clear link text.
   const title = el('h3', 'story__title');
-  const link = el('a', '', vote.bill.shortTitle || vote.bill.title || 'Uden titel');
+  const link = el('a', '', headline(vote.bill));
   link.href = `#vote/${vote.id}`;
   title.append(link);
 
   card.append(kicker, title);
 
-  const summary = dek(vote.bill);
-  if (summary) card.append(el('p', 'story__dek', summary));
+  const under = underLine(vote.bill);
+  if (under) card.append(el('p', 'story__official', under));
 
   card.append(countsList(vote.counts), countsBar(vote.counts));
   return card;
 }
 
-// The line under the headline. The résumé is written to be read on its
-// own, so it comes first; the full title is the fallback, and only when
-// it says something the headline did not.
-function dek(bill) {
-  if (bill.resume) return bill.resume;
+// What the story is called.
+//
+// Folketinget writes a plain-Danish résumé for almost every bill, and its
+// first sentence says what the bill is for: "Formålet med forslaget er at
+// styrke beredskabet i drikkevands- og spildevandssektoren." The official
+// title says the same thing in the language of the law:
+// "Om beredskab i vandsektoren." The first is the one a reader can use,
+// so it leads; the official title moves to the line underneath.
+function headline(bill) {
+  return bill.lead || bill.shortTitle || bill.title || 'Uden titel';
+}
+
+// The quiet line under the headline.
+//
+// Normally the official short title, so the formal wording is still
+// there. For the handful of bills with no résumé the short title is
+// already the headline, and the full title goes here instead.
+function underLine(bill) {
+  if (bill.lead) return bill.shortTitle || '';
   if (bill.title && bill.title !== bill.shortTitle) return bill.title;
   return '';
 }

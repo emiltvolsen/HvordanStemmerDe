@@ -84,9 +84,19 @@
       </p>
 
       <div class="search">
-        <label class="search__label" for="vote-search">Søg i afstemninger</label>
-        <input id="vote-search" class="search__input" type="search"
-               placeholder="Søg efter konkrete lovforslag, emner eller udfald" autocomplete="off">
+        <div class="search__row">
+          <div class="search__field">
+            <label class="search__label" for="vote-search">Søg i afstemninger</label>
+            <input id="vote-search" class="search__input" type="search"
+                   placeholder="Søg efter konkrete lovforslag, emner eller udfald" autocomplete="off">
+          </div>
+          <div class="search__field search__field--category">
+            <label class="search__label" for="category-filter">Emne</label>
+            <select id="category-filter" class="search__select">
+              <option value="">Alle emner</option>
+            </select>
+          </div>
+        </div>
         <p id="search-status" class="search__status" role="status"></p>
       </div>
 

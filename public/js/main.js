@@ -2,7 +2,7 @@
 // the two views (list and single vote).
 
 import { fetchVotes } from './api.js';
-import { formatDate, renderMessage } from './dom.js';
+import { el, formatDate, renderMessage } from './dom.js';
 import { showVote } from './voteDetail.js';
 import { parallax, reveal } from './reveal.js';
 import { setupTopBar } from './topbar.js';
@@ -24,6 +24,7 @@ const hero = document.querySelector('#hero');
 const rangeEl = document.querySelector('#list-range');
 const searchInput = document.querySelector('#vote-search');
 const searchStatus = document.querySelector('#search-status');
+const categorySelect = document.querySelector('#category-filter');
 
 // Every vote the backend sent, kept here so searching does not refetch.
 let allVotes = [];
@@ -47,6 +48,8 @@ async function loadList() {
     rangeEl.textContent = data.since
       ? `Alle ${allVotes.length} afstemninger siden ${formatDate(data.since)}.`
       : '';
+
+    fillCategories();
 
     if (allVotes.length === 0) {
       // 2a. Empty state.
@@ -74,6 +77,36 @@ async function loadList() {
 
 refreshButton.addEventListener('click', loadList);
 
+// ---------- The subject menu ----------
+
+// The categories come from Folketinget's own subject tags (see
+// src/categories.js). We only offer the ones that some vote in the list
+// actually belongs to, so the menu never has a dead end in it — and each
+// one carries its count, the way a news site's filters do.
+function fillCategories() {
+  const counts = new Map();
+  for (const vote of allVotes) {
+    for (const name of vote.bill.categories || []) {
+      counts.set(name, (counts.get(name) || 0) + 1);
+    }
+  }
+
+  const chosen = categorySelect.value; // keep the choice across a refresh
+  const options = [el('option', '', `Alle emner (${allVotes.length})`)];
+  options[0].value = '';
+
+  for (const [name, count] of [...counts].sort((a, b) => a[0].localeCompare(b[0], 'da'))) {
+    const option = el('option', '', `${name} (${count})`);
+    option.value = name;
+    options.push(option);
+  }
+
+  categorySelect.replaceChildren(...options);
+  categorySelect.value = chosen;
+  // If the chosen category vanished with the new data, fall back to all.
+  if (categorySelect.selectedIndex === -1) categorySelect.value = '';
+}
+
 // ---------- Searching the list ----------
 
 // Draws the votes that match the search box. Called on every keystroke;
@@ -82,17 +115,27 @@ function applySearch() {
   if (allVotes.length === 0) return;
 
   const query = searchInput.value;
+  const category = categorySelect.value;
   const matcher = makeVoteMatcher(query);
-  const matches = matcher ? allVotes.filter(matcher) : allVotes;
 
-  searchStatus.textContent = matcher
+  // Both filters apply at once: the menu narrows to a subject, the box
+  // narrows within it.
+  const matches = allVotes.filter((vote) =>
+    (!category || (vote.bill.categories || []).includes(category))
+    && (!matcher || matcher(vote)));
+
+  searchStatus.textContent = matcher || category
     ? `${matches.length} af ${allVotes.length} afstemninger matcher.`
     : '';
 
   if (matches.length === 0) {
     listEl.replaceChildren();
-    renderMessage(messageEl, 'Ingen afstemninger matcher søgningen',
-      `Ingen af de ${allVotes.length} afstemninger matcher „${query.trim()}“. Prøv et andet ord eller nummer.`);
+    const what = [
+      query.trim() && `„${query.trim()}“`,
+      category && `emnet ${category}`,
+    ].filter(Boolean).join(' og ');
+    renderMessage(messageEl, 'Ingen afstemninger matcher',
+      `Ingen af de ${allVotes.length} afstemninger matcher ${what}. Prøv et andet ord, nummer eller emne.`);
   } else {
     messageEl.hidden = true;
     renderVotes(listEl, matches);
@@ -102,6 +145,7 @@ function applySearch() {
 }
 
 searchInput.addEventListener('input', applySearch);
+categorySelect.addEventListener('change', applySearch);
 
 // The long placeholder is cut off mid-word on a phone, so there it says
 // the same thing in fewer words. matchMedia is the CSS media query asked

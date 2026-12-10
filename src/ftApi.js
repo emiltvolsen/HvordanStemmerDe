@@ -105,6 +105,19 @@ export function fetchCaseActors(caseId) {
   });
 }
 
+// Folketinget's own subject tags for a case, e.g. "sundhedspolitik og
+// sundhedsøkonomi". The Emneord table holds several kinds of tag; typeid 1
+// is "Sagsområde", the subject areas. The others are legal index entries
+// like "Miljø 1", which mean nothing to a reader, so we leave them out
+// here rather than filtering afterwards.
+export function fetchCaseSubjects(caseId) {
+  return fetchAllPages('EmneordSag', {
+    $filter: `sagid eq ${caseId} and Emneord/typeid eq 1`,
+    $expand: 'Emneord',
+    $select: 'Emneord/emneord',
+  });
+}
+
 // The 179 "Stemme" rows of one vote: { typeid, aktørid, ... }.
 // We do NOT expand Aktør here: that would download ~1.8 MB of biographies
 // for every single vote. MPs are fetched once, separately (see fetchMps).
