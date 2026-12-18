@@ -56,10 +56,12 @@ the data into simple JSON, and remembers it.
 | `GET /api/votes/:id`  | One vote, including a `votes` array with one row per MP          |
 | `GET /api/mps`        | Every member's record across the whole session (see below)      |
 | `GET /api/mps/:id`    | One member, with every vote they took part in                   |
+| `GET /api/statements` | The eleven statements, with each party's record on each         |
+| `GET /api/statements/:id` | One statement, with every bill behind it                    |
 
-### The five pages
+### The seven pages
 
-One HTML file, five views, picked by the part of the address after `#`
+One HTML file, seven views, picked by the part of the address after `#`
 (see `showCurrentView` in `public/js/main.js`):
 
 | Address        | Page                          |
@@ -68,6 +70,8 @@ One HTML file, five views, picked by the part of the address after `#`
 | `#vote/10614`  | one vote                      |
 | `#medlemmer`   | the members and their records |
 | `#medlem/18713`| one member's own page         |
+| `#udsagn`      | the eleven statements         |
+| `#udsagn/strafferammer` | one statement and its bills |
 | `#om`          | about the site                |
 
 Errors are always JSON: `{ "error": "..." }` with status 400, 404, 500 or 502
@@ -85,6 +89,8 @@ src/
   normalise.js          API shapes → our simple JSON (also builds the ft.dk link)
   categories.js         Folketinget's subject tags → the dozen subjects we show
   mpStats.js            counts every member's record across all the votes
+  statements.js         the eleven statements and the bills under each (hand-written)
+  statementStats.js     counts each party's record on each statement
   cache.js              memory + JSON-file cache
 scripts/makeFixture.js  generates the fake data (npm run make-fixture)
 fixtures/               the fake data
@@ -101,6 +107,8 @@ public/
     voteDetail.js       the page for one vote
     mpList.js           the members page: one row per member
     mpDetail.js         one member's own page
+    statementList.js    the list of statements
+    statementDetail.js  one statement: the parties, then the bills
     reveal.js           fade-in-on-scroll + the hero's parallax
     topbar.js           the bar that slides down once you scroll past the front page
     hemicycle.js        seat geometry + SVG + keyboard/mouse handling
@@ -175,6 +183,36 @@ bills in it ("Afstemninger om Arbejdsmarked"). Press it again, or the chip besid
 menu, to clear it. The two filters stack, so you can ask for the climate bills this
 person was absent from. A bill in two subjects shows under both, which is why a
 filtered row can still list other subjects under its headline.
+
+## The statements
+
+`src/statements.js` is the one hand-written file in the project. It holds eleven
+statements — "Strafferammerne skal skærpes", "Reglerne for udlændinge skal
+strammes" — and under each the bills that count as evidence for it. Nothing in
+it is derived from the data: both the wording and the choice of bills are
+editorial, which is why every bill is printed on the statement's own page.
+
+Two things in that file are easy to miss.
+
+**The direction.** Each bill is `[number, direction]`. A direction of `1` means
+a yes to the bill counts as agreeing with the statement; `-1` means the
+opposite. It matters more than it looks: three of the four bills under
+"Boligreguleringen skal beskytte lejere frem for udlejere" point the other way,
+and without the sign the figures would say the reverse of the truth. Some bills
+carry a third element, a note — those are the calls that could reasonably have
+gone the other way, kept so you can change your mind about them later.
+
+**Contested bills.** Most of what the Folketing votes on is not a disagreement:
+of 111 votes in this session, 45 were unanimous and only 30 had at least 10 %
+against. A statement built out of unanimous bills puts every party at 100 %,
+which says nothing at all. So `statementStats.js` counts how many of each
+statement's bills were contested, and both pages print it. Sort order on the
+list page follows it: the statements that actually split the chamber come first.
+
+The figures are per party, not per member. Members vote with their group almost
+every time, so a per-member version would be 179 copies of the same dozen
+answers. A party's position on a bill is whatever most of its present members
+chose; a tie counts as no position.
 
 ## What the list shows
 

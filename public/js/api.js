@@ -37,3 +37,13 @@ export function fetchMps() {
 export function fetchMp(mpId) {
   return getJson(`/api/mps/${mpId}`);
 }
+
+// → { source, since, votes, contested, statements: [...] }
+export function fetchStatements() {
+  return getJson('/api/statements');
+}
+
+// → one statement, with every bill behind it
+export function fetchStatement(id) {
+  return getJson(`/api/statements/${encodeURIComponent(id)}`);
+}

@@ -14,7 +14,7 @@ const FOREVER = Infinity;                 // a finished vote does not change
 // Bumped whenever the shape of a stored vote changes. It is part of every
 // cache key, so old files are simply ignored instead of being served with
 // fields the frontend no longer expects. Saves having to delete data/.
-const SHAPE = 2;
+const SHAPE = 3;
 
 // Used only if the API cannot tell us when the current session started.
 const FALLBACK_SINCE = '2026-10-06';

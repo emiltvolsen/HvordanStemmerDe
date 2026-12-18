@@ -1204,7 +1204,10 @@ a { color: var(--link); }
 @media (max-width: 520px) {
   .topbar__home { display: none; }
   .topbar__inner { justify-content: flex-start; }
-  .topbar__links { gap: 2px 18px; }
+  /* Five links need the tracking pulled in to stay on one line; a bar
+     that wraps to two rows is no longer a thin rule at the top. */
+  .topbar__links { gap: 2px 12px; }
+  .topbar__links a { letter-spacing: 0.04em; }
 }
 
 /* ================= Front page hero ================= */
@@ -1336,6 +1339,8 @@ html { scroll-behavior: smooth; }
   /* Two "se afstemninger" buttons is one too many on a narrow screen;
      the one in the nav goes, so the links stay on a single line. */
   .hero__nav > .hero__cta { display: none; }
+  .hero__links { gap: 4px 12px; }
+  .hero__links a { font-size: 0.72rem; letter-spacing: 0.04em; }
 }
 
 /* The hero is always dark, so its focus ring must be visible on dark. */
@@ -1586,3 +1591,190 @@ html { scroll-behavior: smooth; }
   font-size: 0.875rem;
 }
 .site-footer p { margin: 0; }
+
+/* ---------- The statements page ---------- */
+.statements-section,
+.statement-page-section {
+  padding: 96px 0 72px;
+  background: var(--bg);
+}
+
+.statements__lead {
+  margin: 0 0 18px;
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.statements__caveat {
+  margin: 0 0 16px;
+  padding: 10px 0 10px 14px;
+  max-width: 62ch;
+  border-left: 3px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.statements-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.statement {
+  position: relative;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.statement:last-child { border-bottom: 1px solid var(--border); }
+
+.statement__title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.statement__title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole row is the link; see .mp__name for the same trick. */
+.statement__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+.statement__title a:focus-visible { outline: none; }
+.statement__title a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.statement:hover .statement__title a { color: var(--link); }
+
+.statement__counts,
+.statement__spread {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+.statement__spread { margin-top: 2px; }
+
+/* ---------- One statement's own page ---------- */
+.statement-page__claim {
+  margin: 0 0 10px;
+  max-width: 24ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.statement-page__counts {
+  margin: 0 0 24px;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.statement-page__heading {
+  margin: 32px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.party-table {
+  width: 100%;
+  max-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.party-table th,
+.party-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.party-table thead th {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.party-table tbody th { font-weight: 600; }
+.party-table__share {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.statement-bills {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.statement-bill {
+  position: relative;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.statement-bill:last-child { border-bottom: 1px solid var(--border); }
+
+.statement-bill__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+}
+
+.statement-bill__number {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Said in words as well as in colour, so the marks still read for
+   anyone who cannot tell the two apart. */
+.statement-bill__flip,
+.statement-bill__heat {
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: var(--skeleton);
+}
+.statement-bill__flip {
+  color: var(--rejected-text);
+  background: var(--rejected-bg);
+}
+
+.statement-bill__title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.statement-bill__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.statement-bill__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.statement-bill__title a:focus-visible { outline: none; }
+.statement-bill__title a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.statement-bill:hover .statement-bill__title a { color: var(--link); }
+
+.statement-bill__meta,
+.statement-bill__parties {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}

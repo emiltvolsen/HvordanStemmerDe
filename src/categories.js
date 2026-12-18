@@ -98,7 +98,7 @@ export const CATEGORIES = [
     'udvikling', 'ulandsbistand', 'humanitær', 'traktat', 'konvention',
     'efterretning', 'veteran', 'værnepligt', 'militær', 'krig',
     'diplomati', 'ambassad', 'nordisk samarbejde', 'naboskab', 'folkeret',
-    'fredsbevarende', 'pirateri', 'atomvåben', 'territorier', 'beredskab', 'samfundssikkerhed',
+    'fredsbevarende', 'pirateri', 'atomvåben', 'territorier', 'beredskab og civile', 'samfundssikkerhed',
     'krisestyring', 'hjemmeværn', 'selvstyre', 'rigsfællesskab', 'grønland',
     'færøerne', 'unionsborger', 'nærhedsprincip', 'harmonisering', 'forbehold',
   ]],
@@ -137,6 +137,9 @@ const EXACT = {
 // exceptions, kept out of the category named.
 const NOT = [
   ['Miljø, natur og landbrug', 'arbejdsmiljø'],
+  // "sundhedspolitik og internationale forhold" is a health tag, but it
+  // ends in the words we look for to spot foreign policy.
+  ['Udenrigs og forsvar', 'sundhedspolitik'],
 ];
 
 // Shown when a bill's tags fit none of the categories above.

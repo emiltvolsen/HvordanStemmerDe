@@ -21,6 +21,7 @@
         <li><a href="#afstemninger">AFSTEMNINGER</a></li>
         <li><a class="js-search-link" href="#afstemninger">SØG</a></li>
         <li><a href="#medlemmer">MEDLEMMER</a></li>
+        <li><a href="#udsagn">UDSAGN</a></li>
         <li><a href="#om">OM</a></li>
       </ul>
     </div>
@@ -34,6 +35,7 @@
         <li><a href="#afstemninger">AFSTEMNINGER</a></li>
         <li><a class="js-search-link" href="#afstemninger">SØG</a></li>
         <li><a href="#medlemmer">MEDLEMMER</a></li>
+        <li><a href="#udsagn">UDSAGN</a></li>
         <li><a href="#om">OM</a></li>
       </ul>
       <a class="hero__cta" href="#afstemninger">SE AFSTEMNINGER</a>
@@ -168,7 +170,46 @@
     </div>
   </section>
 
-  <!-- View 5: the about page, reached from the "OM" link on the front page. -->
+  <!-- View 5: the statements, reached from the "UDSAGN" link. -->
+  <section id="statements-view" class="statements-section" aria-labelledby="statements-heading" hidden>
+    <div class="shell">
+      <p class="back-link"><a href="#">← Forsiden</a></p>
+      <h2 id="statements-heading" tabindex="-1">Udsagn</h2>
+      <p class="statements__lead" id="statements-lead"></p>
+
+      <p class="statements__caveat">
+        Folketinget er enigt om det meste. Langt de fleste forslag er færdigforhandlet
+        i udvalget, inden de når salen, så de bliver vedtaget uden en eneste stemme
+        imod. Derfor står mange partier på 100 % herunder — ikke fordi de er enige i
+        udsagnet, men fordi der aldrig var en uenighed at måle. Tallet for omstridte
+        forslag siger, hvor meget vægt hvert udsagn kan bære.
+      </p>
+
+      <p class="statements__caveat">
+        Udsagnene er formuleret af mig, og det er også mig, der har valgt, hvilke
+        forslag der hører under hvert af dem. Det er et skøn, og derfor står hvert
+        eneste forslag opført på udsagnets egen side, så du kan være uenig i valget.
+        Siden er ikke et svar på, hvad du skal stemme.
+      </p>
+
+      <p id="statements-status" class="search__status" role="status"></p>
+      <ol id="statements-list" class="statements-list"></ol>
+      <div id="statements-message" class="message" hidden></div>
+    </div>
+  </section>
+
+  <!-- View 6: one statement, reached by clicking one in the list. -->
+  <section id="statement-view" class="statement-page-section" aria-labelledby="statement-heading" hidden>
+    <div class="shell">
+      <p class="back-link"><a href="#udsagn">← Alle udsagn</a></p>
+      <h2 id="statement-heading" class="visually-hidden" tabindex="-1">Udsagn</h2>
+      <p id="statement-status" class="visually-hidden" role="status"></p>
+      <div id="statement-content"></div>
+      <div id="statement-message" class="message" hidden></div>
+    </div>
+  </section>
+
+  <!-- View 7: the about page, reached from the "OM" link on the front page. -->
   <section id="about-view" class="about-section" aria-labelledby="about-heading" hidden>
       <div class="shell about">
       <p class="back-link"><a href="#">← Forsiden</a></p>

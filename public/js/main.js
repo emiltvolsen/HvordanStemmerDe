@@ -1,15 +1,17 @@
 // The starting point of the frontend: loads the list and switches between
 // the two views (list and single vote).
 
-import { fetchMps, fetchVotes } from './api.js';
+import { fetchMps, fetchStatements, fetchVotes } from './api.js';
 import { el, formatDate, renderMessage } from './dom.js';
 import { showVote } from './voteDetail.js';
 import { showMp } from './mpDetail.js';
+import { showStatement } from './statementDetail.js';
 import { parallax, reveal } from './reveal.js';
 import { setupTopBar } from './topbar.js';
 import { renderSkeletons, renderVotes } from './voteList.js';
 import { matchMps, renderMps, sortMps } from './mpList.js';
 import { makeVoteMatcher } from './voteSearch.js';
+import { renderStatements, sortStatements } from './statementList.js';
 
 const listView = document.querySelector('#list-view');
 const detailView = document.querySelector('#detail-view');
@@ -36,6 +38,12 @@ const mpsStatus = document.querySelector('#mps-status');
 const mpsLead = document.querySelector('#mps-lead');
 const mpsSort = document.querySelector('#mps-sort');
 const mpsSearch = document.querySelector('#mps-search');
+const statementsView = document.querySelector('#statements-view');
+const statementView = document.querySelector('#statement-view');
+const statementsListEl = document.querySelector('#statements-list');
+const statementsMessage = document.querySelector('#statements-message');
+const statementsStatus = document.querySelector('#statements-status');
+const statementsLead = document.querySelector('#statements-lead');
 
 // Every vote the backend sent, kept here so searching does not refetch.
 let allVotes = [];
@@ -219,6 +227,30 @@ function drawMps() {
 mpsSort.addEventListener('change', drawMps);
 mpsSearch.addEventListener('input', drawMps);
 
+// ---------- The statements page ----------
+
+let allStatements = [];
+
+async function loadStatements() {
+  if (allStatements.length > 0) return;
+
+  statementsStatus.textContent = 'Henter udsagn…';
+  try {
+    const data = await fetchStatements();
+    allStatements = sortStatements(data.statements);
+    statementsLead.textContent = `${allStatements.length} udsagn, bygget af `
+      + `${data.votes} afstemninger. ${data.contested} af dem var omstridte.`;
+    statementsStatus.textContent = '';
+    renderStatements(statementsListEl, allStatements);
+  } catch (error) {
+    statementsStatus.textContent = '';
+    renderMessage(statementsMessage, 'Udsagnene kunne ikke hentes', error.message, () => {
+      statementsMessage.hidden = true;
+      loadStatements();
+    });
+  }
+}
+
 // ---------- Switching views ----------
 
 // The part of the address after "#" decides which of the three pages we show:
@@ -239,6 +271,9 @@ function pageFromHash() {
   const mp = location.hash.match(/^#medlem\/(\d+)$/);
   if (mp) return { name: 'mp', id: Number(mp[1]) };
   if (location.hash === '#medlemmer') return { name: 'mps' };
+  const statement = location.hash.match(/^#udsagn\/([a-z0-9-]+)$/);
+  if (statement) return { name: 'statement', id: statement[1] };
+  if (location.hash === '#udsagn') return { name: 'statements' };
   if (location.hash === '#om') return { name: 'about' };
   return { name: 'front' };
 }
@@ -247,7 +282,7 @@ function showCurrentView() {
   const page = pageFromHash();
   const moved = page.name !== currentPage;
 
-  // Exactly one of the five is on screen at a time; the hero belongs
+  // Exactly one of the seven is on screen at a time; the hero belongs
   // to the front page only.
   hero.hidden = page.name !== 'front';
   intro.hidden = page.name !== 'front';
@@ -255,6 +290,8 @@ function showCurrentView() {
   detailView.hidden = page.name !== 'vote';
   mpsView.hidden = page.name !== 'mps';
   mpView.hidden = page.name !== 'mp';
+  statementsView.hidden = page.name !== 'statements';
+  statementView.hidden = page.name !== 'statement';
   aboutView.hidden = page.name !== 'about';
   // The footer only holds a link to the about page, so it is in the way there.
   footer.hidden = page.name === 'about';
@@ -266,6 +303,11 @@ function showCurrentView() {
     loadMps();
   } else if (page.name === 'mp') {
     showMp(page.id);
+  } else if (page.name === 'statements') {
+    document.title = 'Udsagn – Hvordan stemmer de?';
+    loadStatements();
+  } else if (page.name === 'statement') {
+    showStatement(page.id);
   } else if (page.name === 'about') {
     document.title = 'Om siden – Hvordan stemmer de?';
   } else {
@@ -280,6 +322,8 @@ function showCurrentView() {
     if (page.name === 'about') document.querySelector('#about-heading').focus();
     if (page.name === 'mps') document.querySelector('#mps-heading').focus();
     if (page.name === 'mp') document.querySelector('#mp-heading').focus();
+    if (page.name === 'statements') document.querySelector('#statements-heading').focus();
+    if (page.name === 'statement') document.querySelector('#statement-heading').focus();
     if (page.name === 'front' && currentPage !== null) {
       document.querySelector('#list-heading').focus();
     }
@@ -312,7 +356,7 @@ const STILL = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // Going deeper into the site (front → a vote) slides left, coming back
 // slides right, the way a stack of cards would. The CSS reads this.
-const DEPTH = { front: 0, about: 1, vote: 1, mps: 1, mp: 2 };
+const DEPTH = { front: 0, about: 1, vote: 1, mps: 1, mp: 2, statements: 1, statement: 2 };
 
 function navigate() {
   const next = pageFromHash().name;

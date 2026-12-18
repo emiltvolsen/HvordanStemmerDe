@@ -7,6 +7,7 @@ import express from 'express';
 import path from 'node:path';
 import { listVotes, listVotesInFull, getVote, getDataSource, getSince } from './src/votesService.js';
 import { buildMpDetail, buildMpStats } from './src/mpStats.js';
+import { buildStatementDetail, buildStatementStats, isContested } from './src/statementStats.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -72,6 +73,38 @@ app.get('/api/mps/:id', async (req, res, next) => {
     }
 
     res.json(mp);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/statements → the eleven statements, with each party's record.
+app.get('/api/statements', async (req, res, next) => {
+  try {
+    const votes = await listVotesInFull();
+    res.json({
+      source: getDataSource(),
+      since: await getSince(),
+      votes: votes.length,
+      // How much of the session was actually a disagreement. The
+      // statement figures cannot be read without this number.
+      contested: votes.filter(isContested).length,
+      statements: buildStatementStats(votes),
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// GET /api/statements/strafferammer → one statement and the bills behind it.
+app.get('/api/statements/:id', async (req, res, next) => {
+  try {
+    const statement = buildStatementDetail(await listVotesInFull(), req.params.id);
+    if (!statement) {
+      return res.status(404).json({ error: `Der findes intet udsagn med navnet ${req.params.id}.` });
+    }
+
+    res.json(statement);
   } catch (error) {
     next(error);
   }
