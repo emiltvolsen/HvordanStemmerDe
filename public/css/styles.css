@@ -1388,6 +1388,88 @@ html { scroll-behavior: smooth; }
 }
 .intro :focus-visible { outline-color: var(--beige-text); }
 
+/* ---- The subject menu, the lower half of the beige band ---- */
+.themes {
+  padding: 8px 0 72px;
+  background: var(--beige);
+  color: var(--beige-text);
+}
+
+.themes__heading {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 3.4vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--beige-text);
+}
+
+.themes__lead {
+  max-width: 54ch;
+  margin: 0 0 22px;
+  color: var(--beige-muted);
+}
+
+.themes__grid {
+  display: grid;
+  /* As many columns as fit; the cards never get narrower than 15rem. */
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.theme {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgb(0 0 0 / 0.16);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.35);
+  color: var(--beige-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.theme:hover {
+  border-color: rgb(0 0 0 / 0.4);
+  background: rgb(255 255 255 / 0.6);
+}
+.theme:focus-visible {
+  outline: 3px solid var(--beige-text);
+  outline-offset: 2px;
+}
+
+/* The chosen one is filled in, and also carries a tick, so the state
+   does not rest on colour alone. */
+.theme[aria-pressed="true"] {
+  border-color: var(--beige-text);
+  background: var(--beige-text);
+  color: var(--beige);
+}
+.theme[aria-pressed="true"] .theme__name::before { content: "✓ "; }
+
+.theme__name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.theme__count {
+  flex-shrink: 0;
+  color: var(--beige-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.theme[aria-pressed="true"] .theme__count { color: inherit; opacity: 0.75; }
+
+@media (max-width: 480px) {
+  .themes { padding-bottom: 56px; }
+  .themes__grid { grid-template-columns: 1fr; }
+}
+
 /* ---- Band 2: the list, over a close-up of the chamber ---- */
 .list-section {
   position: relative;

@@ -72,6 +72,21 @@
       </div>
     </section>
 
+    <!-- The subject menu. It sits before the list on purpose: most people
+         arrive caring about a subject, not about whatever was voted on
+         most recently. The twelve themes are the same ones used on the
+         members' pages, and main.js fills them in with their counts. -->
+    <section class="themes" id="themes" aria-labelledby="themes-heading">
+      <div class="shell">
+        <h2 id="themes-heading" class="themes__heading">Hvad interesserer dig?</h2>
+        <p class="themes__lead">
+          Tolv emner, samlet ud fra Folketingets egne emneord. Tryk på et, og
+          listen herunder viser kun afstemninger om netop det.
+        </p>
+        <ul id="themes-list" class="themes__grid"></ul>
+      </div>
+    </section>
+
     <!-- View 1: the list of votes, over a close-up of the chamber. -->
     <section id="list-view" class="list-section" aria-labelledby="list-heading">
       <div class="shell">

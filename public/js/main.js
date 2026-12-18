@@ -29,6 +29,8 @@ const rangeEl = document.querySelector('#list-range');
 const searchInput = document.querySelector('#vote-search');
 const searchStatus = document.querySelector('#search-status');
 const categorySelect = document.querySelector('#category-filter');
+const themesSection = document.querySelector('#themes');
+const themesList = document.querySelector('#themes-list');
 
 const mpsView = document.querySelector('#mps-view');
 const mpView = document.querySelector('#mp-view');
@@ -124,6 +126,52 @@ function fillCategories() {
   categorySelect.value = chosen;
   // If the chosen category vanished with the new data, fall back to all.
   if (categorySelect.selectedIndex === -1) categorySelect.value = '';
+
+  fillThemes(counts);
+}
+
+// The same twelve subjects as the menu, laid out on the front page where
+// you meet them before the list. The menu and the grid are two ways into
+// one filter, so they are built from the same counts and always agree.
+function fillThemes(counts) {
+  const items = [];
+
+  for (const [name, count] of [...counts].sort((a, b) => a[0].localeCompare(b[0], 'da'))) {
+    const button = el('button', 'theme');
+    button.type = 'button';
+    button.dataset.theme = name;
+    button.append(el('span', 'theme__name', name), el('span', 'theme__count', String(count)));
+    button.addEventListener('click', () => chooseTheme(name));
+
+    const item = el('li');
+    item.append(button);
+    items.push(item);
+  }
+
+  themesList.replaceChildren(...items);
+  markThemes();
+}
+
+// Which one is on. Said with aria-pressed as well as with colour, so the
+// state is there for a screen reader too.
+function markThemes() {
+  for (const button of themesList.querySelectorAll('.theme')) {
+    button.setAttribute('aria-pressed', String(button.dataset.theme === categorySelect.value));
+  }
+}
+
+// Pressing a theme a second time clears it, the same way the subject
+// buttons on a member's page work.
+function chooseTheme(name) {
+  categorySelect.value = categorySelect.value === name ? '' : name;
+  applySearch();
+  markThemes();
+
+  // Then down to the list, which is the whole point of having pressed it.
+  document.querySelector('#afstemninger').scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: 'start',
+  });
 }
 
 // ---------- Searching the list ----------
@@ -164,7 +212,10 @@ function applySearch() {
 }
 
 searchInput.addEventListener('input', applySearch);
-categorySelect.addEventListener('change', applySearch);
+categorySelect.addEventListener('change', () => {
+  applySearch();
+  markThemes();
+});
 
 // The long placeholder is cut off mid-word on a phone, so there it says
 // the same thing in fewer words. matchMedia is the CSS media query asked
@@ -286,6 +337,7 @@ function showCurrentView() {
   // to the front page only.
   hero.hidden = page.name !== 'front';
   intro.hidden = page.name !== 'front';
+  themesSection.hidden = page.name !== 'front';
   listView.hidden = page.name !== 'front';
   detailView.hidden = page.name !== 'vote';
   mpsView.hidden = page.name !== 'mps';

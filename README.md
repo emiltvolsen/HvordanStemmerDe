@@ -145,6 +145,12 @@ A bill can belong to several subjects, which is deliberate: a bill about penalti
 polluters really is both environment and law. Every bill in the current session lands in
 at least one. To change the grouping, edit the fragments; nothing else needs touching.
 
+The twelve are offered in two places, and both drive the same filter: a grid on the front
+page, met before the list because most people arrive caring about a subject rather than
+about whatever was voted on last, and the dropdown beside the search box for narrowing
+once you are already in the list. `fillCategories` in `public/js/main.js` builds both
+from one set of counts, so they cannot drift apart.
+
 ## The members page
 
 The vote pages answer "who voted what on this bill". `#medlemmer` answers the other
